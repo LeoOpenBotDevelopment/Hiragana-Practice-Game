@@ -8,803 +8,803 @@
 
 /* ===== Theme ===== */
 :root {
-    --ink:#141a26;
-    --paper:#f6f1e7;
-    --gold:#e9b44c;
-    --verm:#e4572e;
-    --line:rgba(255,255,255,.14);
+  --ink:#141a26;
+  --paper:#f6f1e7;
+  --gold:#e9b44c;
+  --verm:#e4572e;
+  --line:rgba(255,255,255,.14);
 }
 * {
-    box-sizing:border-box;
+  box-sizing:border-box;
 }
 body {
-    height:100dvh;
-    width:100vw;
-    overflow:hidden;
-    padding:0;
-    margin:0;
-    font-family:"Inter","Segoe UI",system-ui,sans-serif;
-    color:#f4f1ea;
-    background:#0e1420;
+  height:100dvh;
+  width:100vw;
+  overflow:hidden;
+  padding:0;
+  margin:0;
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
+  color:#f4f1ea;
+  background:#0e1420;
 }
 #bg {
-    position:relative;
-    isolation:isolate;
-    display:flex;
-    width:100vw;
-    height:100dvh;
-    background:#0e1420 center/cover no-repeat;
-    overflow:hidden;
-    margin:0;
-    padding:6px;
-    gap:6px;
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  width:100vw;
+  height:100dvh;
+  background:#0e1420 center/cover no-repeat;
+  overflow:hidden;
+  margin:0;
+  padding:6px;
+  gap:6px;
 }
 .bgfade {
-    position:absolute;
-    inset:0;
-    z-index:-1;
-    background:center/cover no-repeat;
-    pointer-events:none;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:center/cover no-repeat;
+  pointer-events:none;
 }
 .glass {
-    background:rgba(14,20,32,.38);
-    border:1px solid var(--line);
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  background:rgba(14,20,32,.38);
+  border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
 }
 .lbl {
-    font-size:11px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    opacity:.8;
-    font-weight:600;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  opacity:.8;
+  font-weight:600;
 }
 .score {
-    font-size:22px;
-    font-weight:800;
-    display:inline-block;
-    font-variant-numeric:tabular-nums;
-    color:var(--gold);
-    line-height:1;
+  font-size:22px;
+  font-weight:800;
+  display:inline-block;
+  font-variant-numeric:tabular-nums;
+  color:var(--gold);
+  line-height:1;
 }
 .bot .score {
-    color:#ff8a65;
+  color:#ff8a65;
 }
 button {
-    font:inherit;
-    cursor:pointer;
-    border:0;
-    border-radius:999px;
-    padding:10px 18px;
-    background:var(--gold);
-    color:var(--ink);
-    font-weight:700;
-    letter-spacing:.02em;
-    transition:.2s;
+  font:inherit;
+  cursor:pointer;
+  border:0;
+  border-radius:999px;
+  padding:10px 18px;
+  background:var(--gold);
+  color:var(--ink);
+  font-weight:700;
+  letter-spacing:.02em;
+  transition:.2s;
 }
 button:hover {
-    filter:brightness(1.08);
-    transform:translateY(-1px);
+  filter:brightness(1.08);
+  transform:translateY(-1px);
 }
 
 /* ===== Layout ===== */
 #game {
-    height:100%;
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    align-items:center;
-    min-width:0;
+  height:100%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+  min-width:0;
 }
 #board {
-    flex:1;
-    min-height:0;
-    width:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+  flex:1;
+  min-height:0;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 #stage {
-    position:relative;
+  position:relative;
 }
 #stage svg {
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    overflow:visible;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
 }
 
 /* ===== Board ===== */
 .spot {
-    position:absolute;
-    width:calc(72*var(--u));
-    height:calc(72*var(--u));
-    border-radius:calc(14*var(--u));
-    border:2px dashed rgba(255,255,255,.55);
-    background:#1a2233;
-    cursor:pointer;
-    transition:.25s;
+  position:absolute;
+  width:calc(72*var(--u));
+  height:calc(72*var(--u));
+  border-radius:calc(14*var(--u));
+  border:2px dashed rgba(255,255,255,.55);
+  background:#1a2233;
+  cursor:pointer;
+  transition:.25s;
 }
 .spot:hover {
-    border-color:#fff;
+  border-color:#fff;
 }
 .spot.hint {
-    border:2px solid #ffe39a;
-    box-shadow:0 0 20px #ffe39a;
-    animation:hintp 1.1s ease-in-out infinite;
+  border:2px solid #ffe39a;
+  box-shadow:0 0 20px #ffe39a;
+  animation:hintp 1.1s ease-in-out infinite;
 }
 @keyframes hintp{50%{box-shadow:0 0 32px 6px #ffe39a;transform:scale(1.07)}}
 .spot.sel,.spot.hover {
-    background:#3b3120;
-    border:2px solid var(--gold);
-    box-shadow:0 0 22px var(--gold);
-    transform:scale(1.08);
+  background:#3b3120;
+  border:2px solid var(--gold);
+  box-shadow:0 0 22px var(--gold);
+  transform:scale(1.08);
 }
 .spot.botsel {
-    background:#3d2420;
-    border:2px solid var(--verm);
-    box-shadow:0 0 22px var(--verm);
-    transform:scale(1.08);
+  background:#3d2420;
+  border:2px solid var(--verm);
+  box-shadow:0 0 22px var(--verm);
+  transform:scale(1.08);
 }
 .spot.full {
-    border:0;
-    background:#1a2233;
-    cursor:default;
+  border:0;
+  background:#1a2233;
+  cursor:default;
 }
 .spot .card {
-    width:100%;
-    height:100%;
-    font-size:calc(40*var(--u));
-    border-radius:calc(14*var(--u));
+  width:100%;
+  height:100%;
+  font-size:calc(40*var(--u));
+  border-radius:calc(14*var(--u));
 }
 
 /* ===== Cards ===== */
 .card {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:14px;
-    font-weight:700;
-    color:#1d1b2e;
-    text-shadow:0 1px 0 rgba(255,255,255,.55);
-    box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.55);
-    user-select:none;
-    font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  font-weight:700;
+  color:#1d1b2e;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+  box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.55);
+  user-select:none;
+  font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
 }
 .hc,.mini {
-    width:68px;
-    height:86px;
-    font-size:34px;
-    flex:none;
+  width:68px;
+  height:86px;
+  font-size:34px;
+  flex:none;
 }
 .hc {
-    cursor:grab;
-    touch-action:pan-x;
-    position:relative;
-    overflow:hidden;
+  cursor:grab;
+  touch-action:pan-x;
+  position:relative;
+  overflow:hidden;
 }
 .mini {
-    transition:.4s;
+  transition:.4s;
 }
 .mini.lift {
-    transform:translateY(-6px) scale(1.12);
-    box-shadow:0 0 18px var(--verm);
+  transform:translateY(-6px) scale(1.12);
+  box-shadow:0 0 18px var(--verm);
 }
 .ghost,.fly {
-    position:fixed;
-    left:0;
-    top:0;
-    pointer-events:none;
-    z-index:100;
+  position:fixed;
+  left:0;
+  top:0;
+  pointer-events:none;
+  z-index:100;
 }
 .glow {
-    animation:glow .9s;
+  animation:glow .9s;
 }
 @keyframes glow{50%{box-shadow:0 0 30px 8px var(--gold);transform:scale(1.15)}}
 
 /* ===== Hand bars ===== */
 #options,#botbar {
-    height:110px;
-    width:100%;
-    max-width:780px;
-    border-radius:50px;
-    corner-shape:squircle;
-    transition:1s;
-    display:flex;
-    align-items:center;
-    justify-content:safe center;
-    gap:10px;
-    padding:0 24px;
-    flex:none;
-    position:relative;
-    overflow-x:auto;
-    overflow-y:hidden;
-    scrollbar-width:none;
+  height:110px;
+  width:100%;
+  max-width:780px;
+  border-radius:50px;
+  corner-shape:squircle;
+  transition:1s;
+  display:flex;
+  align-items:center;
+  justify-content:safe center;
+  gap:10px;
+  padding:0 24px;
+  flex:none;
+  position:relative;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
 }
 #options::-webkit-scrollbar,#botbar::-webkit-scrollbar {
-    display:none;
+  display:none;
 }
 #botbar {
-    height:104px;
+  height:104px;
 }
 #options:hover,#botbar:hover {
-    transform:scale(1.02);
+  transform:scale(1.02);
 }
 
 /* ===== Popups & floating messages ===== */
 .pts {
-    position:fixed;
-    z-index:200;
-    font-size:34px;
-    font-weight:900;
-    color:var(--gold);
-    text-shadow:0 2px 8px #000;
-    pointer-events:none;
+  position:fixed;
+  z-index:200;
+  font-size:34px;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 2px 8px #000;
+  pointer-events:none;
 }
 .modal {
-    position:fixed;
-    inset:0;
-    background:rgba(8,12,20,.6);
-    backdrop-filter:blur(4px);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    z-index:300;
+  position:fixed;
+  inset:0;
+  background:rgba(8,12,20,.6);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:300;
 }
 .modal.hidden {
-    display:none;
+  display:none;
 }
 .box {
-    background:var(--paper);
-    color:var(--ink);
-    border-radius:24px;
-    padding:26px 32px;
-    min-width:290px;
-    max-width:90vw;
-    max-height:85vh;
-    overflow:auto;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    animation:pop .35s;
-    box-shadow:0 24px 60px rgba(0,0,0,.5);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:24px;
+  padding:26px 32px;
+  min-width:290px;
+  max-width:90vw;
+  max-height:85vh;
+  overflow:auto;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  animation:pop .35s;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
 }
 .box button {
-    background:var(--ink);
-    color:var(--paper);
+  background:var(--ink);
+  color:var(--paper);
 }
 .box label {
-    display:flex;
-    gap:10px;
-    align-items:center;
-    justify-content:space-between;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
 }
 .box input[type=range] {
-    accent-color:var(--gold);
+  accent-color:var(--gold);
 }
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .w{display:flex;flex-direction:column}.w b{font-size:34px}.w i{opacity:.6}.w span{font-weight:600;color:#8a5a00}
 .toast {
-    position:fixed;
-    left:50%;
-    top:18%;
-    transform:translateX(-50%);
-    z-index:250;
-    background:rgba(14,20,32,.94);
-    border:1px solid var(--line);
-    padding:16px 28px;
-    border-radius:24px;
-    text-align:center;
-    pointer-events:none;
+  position:fixed;
+  left:50%;
+  top:18%;
+  transform:translateX(-50%);
+  z-index:250;
+  background:rgba(14,20,32,.94);
+  border:1px solid var(--line);
+  padding:16px 28px;
+  border-radius:24px;
+  text-align:center;
+  pointer-events:none;
 }
 .toast .big {
-    font-size:84px;
-    font-weight:900;
-    line-height:1;
-    color:var(--gold);
+  font-size:84px;
+  font-weight:900;
+  line-height:1;
+  color:var(--gold);
 }
 
 
 /* ===== Top bar ===== */
 #topbar {
-    height:58px;
-    width:100%;
-    max-width:780px;
-    border-radius:29px;
-    corner-shape:squircle;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:0 12px 0 10px;
-    flex:none;
-    position:relative;
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
+  height:58px;
+  width:100%;
+  max-width:780px;
+  border-radius:29px;
+  corner-shape:squircle;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 12px 0 10px;
+  flex:none;
+  position:relative;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
 }
 .brand {
-    width:36px;
-    height:36px;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    font-weight:800;
-    font-size:18px;
-    color:var(--ink);
-    background:linear-gradient(135deg,#f6d58b,#e9b44c);
-    flex:none;
-    box-shadow:0 2px 8px rgba(0,0,0,.35);
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:18px;
+  color:var(--ink);
+  background:linear-gradient(135deg,#f6d58b,#e9b44c);
+  flex:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
 }
 .chip {
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:6px 13px;
-    border-radius:999px;
-    background:rgba(255,255,255,.1);
-    border:1px solid var(--line);
-    flex:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 13px;
+  border-radius:999px;
+  background:rgba(255,255,255,.1);
+  border:1px solid var(--line);
+  flex:none;
 }
 .chip.me{border-color:rgba(233,180,76,.6)}.chip.bot{border-color:rgba(228,87,46,.6)}
 .vs {
-    font-size:10px;
-    letter-spacing:.14em;
-    opacity:.55;
-    text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:.14em;
+  opacity:.55;
+  text-transform:uppercase;
 }
 .status {
-    flex:1;
-    min-width:0;
-    text-align:center;
-    font-size:13px;
-    font-weight:600;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+  flex:1;
+  min-width:0;
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .status::before {
-    content:"";
-    display:inline-block;
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    margin-right:8px;
-    background:var(--gold);
-    box-shadow:0 0 10px var(--gold);
-    vertical-align:middle;
+  content:"";
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:8px;
+  background:var(--gold);
+  box-shadow:0 0 10px var(--gold);
+  vertical-align:middle;
 }
 .status.bot::before {
-    background:var(--verm);
-    box-shadow:0 0 10px var(--verm);
+  background:var(--verm);
+  box-shadow:0 0 10px var(--verm);
 }
 .chip.flips {
-    gap:6px;
-    padding:6px 12px;
+  gap:6px;
+  padding:6px 12px;
 }
 .chip.flips b {
-    font-size:16px;
-    min-width:1.2em;
-    text-align:center;
-    font-variant-numeric:tabular-nums;
+  font-size:16px;
+  min-width:1.2em;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
 }
 .chip.flips.low {
-    border-color:var(--gold);
-    color:var(--gold);
+  border-color:var(--gold);
+  color:var(--gold);
 }
 .ib {
-    width:38px;
-    height:38px;
-    padding:0;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    flex:none;
-    background:rgba(255,255,255,.12);
-    color:#fff;
-    border:1px solid var(--line);
-    font-size:17px;
-    font-weight:800;
+  width:38px;
+  height:38px;
+  padding:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  flex:none;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  border:1px solid var(--line);
+  font-size:17px;
+  font-weight:800;
 }
 .ib:hover {
-    background:rgba(255,255,255,.24);
+  background:rgba(255,255,255,.24);
 }
 @media(max-width:640px){.status,.brand,.vs{display:none}.chip.flips{margin-left:auto}}
 
 /* ===== Word hints & notes ===== */
 .hintov {
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    padding:16px 3px 5px;
-    background:linear-gradient(to bottom,transparent,rgba(12,16,28,.9) 40%);
-    color:#fff;
-    text-align:center;
-    text-shadow:none;
-    display:flex;
-    flex-direction:column;
-    gap:1px;
-    pointer-events:none;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:16px 3px 5px;
+  background:linear-gradient(to bottom,transparent,rgba(12,16,28,.9) 40%);
+  color:#fff;
+  text-align:center;
+  text-shadow:none;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  pointer-events:none;
 }
 .hintov b {
-    font-size:17px;
-    line-height:1.1;
+  font-size:17px;
+  line-height:1.1;
 }
 .hintov i {
-    font-style:normal;
-    font-size:9px;
-    line-height:1.15;
-    opacity:.92;
-    font-family:system-ui,sans-serif;
-    font-weight:600;
-    max-height:2.3em;
-    overflow:hidden;
+  font-style:normal;
+  font-size:9px;
+  line-height:1.15;
+  opacity:.92;
+  font-family:system-ui,sans-serif;
+  font-weight:600;
+  max-height:2.3em;
+  overflow:hidden;
 }
 .hc.hasov>span {
-    transform:translateY(-15px);
+  transform:translateY(-15px);
 }
 .note {
-    position:fixed;
-    left:50%;
-    top:84px;
-    transform:translateX(-50%);
-    z-index:260;
-    padding:9px 18px;
-    border-radius:999px;
-    background:rgba(14,20,32,.94);
-    border:1px solid var(--gold);
-    font-size:13px;
-    font-weight:600;
-    pointer-events:none;
-    white-space:nowrap;
+  position:fixed;
+  left:50%;
+  top:84px;
+  transform:translateX(-50%);
+  z-index:260;
+  padding:9px 18px;
+  border-radius:999px;
+  background:rgba(14,20,32,.94);
+  border:1px solid var(--gold);
+  font-size:13px;
+  font-weight:600;
+  pointer-events:none;
+  white-space:nowrap;
 }
 
 /* ===== Settings popup ===== */
 #setP {
-    background:rgba(8,12,20,.35);
-    backdrop-filter:none;
+  background:rgba(8,12,20,.35);
+  backdrop-filter:none;
 }
 .gbox {
-    position:relative;
-    width:min(940px,95vw);
-    height:min(86vh,780px);
-    border-radius:34px;
-    display:flex;
-    flex-direction:column;
-    color:#f4f1ea;
-    background:rgba(12,18,30,.5);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,.28);
-    box-shadow:0 30px 80px rgba(0,0,0,.5);
-    animation:pop .35s;
-    overflow:hidden;
+  position:relative;
+  width:min(940px,95vw);
+  height:min(86vh,780px);
+  border-radius:34px;
+  display:flex;
+  flex-direction:column;
+  color:#f4f1ea;
+  background:rgba(12,18,30,.5);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  animation:pop .35s;
+  overflow:hidden;
 }
 .gbox header {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:20px 28px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 28px 10px;
 }
 .gbox h2 {
-    margin:0;
-    font-size:24px;
+  margin:0;
+  font-size:24px;
 }
 .gbox .scroll {
-    flex:1;
-    min-height:0;
-    overflow:auto;
-    padding:6px 28px 14px;
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-    scrollbar-width:thin;
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  padding:6px 28px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  scrollbar-width:thin;
 }
 .gbox footer {
-    padding:14px 28px 22px;
-    display:flex;
-    justify-content:flex-end;
+  padding:14px 28px 22px;
+  display:flex;
+  justify-content:flex-end;
 }
 .gbox button {
-    background:rgba(255,255,255,.14);
-    color:#fff;
-    border:1px solid var(--line);
-    padding:8px 16px;
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border:1px solid var(--line);
+  padding:8px 16px;
 }
 .gbox button:hover {
-    background:rgba(255,255,255,.26);
+  background:rgba(255,255,255,.26);
 }
 .gbox .x {
-    width:38px;
-    height:38px;
-    padding:0;
-    border-radius:50%;
+  width:38px;
+  height:38px;
+  padding:0;
+  border-radius:50%;
 }
 .gbox #apply {
-    background:var(--gold);
-    color:var(--ink);
-    border:0;
-    padding:11px 22px;
+  background:var(--gold);
+  color:var(--ink);
+  border:0;
+  padding:11px 22px;
 }
 .grp {
-    background:rgba(255,255,255,.07);
-    border:1px solid var(--line);
-    border-radius:22px;
-    padding:16px 18px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 .grp h3 {
-    margin:0;
-    font-size:12px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    opacity:.9;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+  margin:0;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  opacity:.9;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 .grp h3 span {
-    letter-spacing:.04em;
-    text-transform:none;
-    opacity:.8;
+  letter-spacing:.04em;
+  text-transform:none;
+  opacity:.8;
 }
 .grp label {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
 .grp select {
-    padding:6px 10px;
-    border-radius:10px;
-    border:1px solid var(--line);
-    background:rgba(0,0,0,.35);
-    color:#fff;
-    font:inherit;
+  padding:6px 10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.35);
+  color:#fff;
+  font:inherit;
 }
 .grp input[type=range] {
-    accent-color:var(--gold);
-    vertical-align:middle;
+  accent-color:var(--gold);
+  vertical-align:middle;
 }
 .grp input[type=checkbox] {
-    width:18px;
-    height:18px;
-    accent-color:var(--gold);
+  width:18px;
+  height:18px;
+  accent-color:var(--gold);
 }
 .tools {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 .sub {
-    font-size:11px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    opacity:.7;
-    margin:8px 0 2px;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  opacity:.7;
+  margin:8px 0 2px;
 }
 #kgrid {
-    display:flex;
-    flex-direction:column;
-    gap:8px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
 }
 .krow {
-    display:flex;
-    gap:10px;
-    align-items:center;
+  display:flex;
+  gap:10px;
+  align-items:center;
 }
 .gbox .rl {
-    width:52px;
-    flex:none;
-    padding:8px 0;
-    border-radius:12px;
-    font-weight:700;
+  width:52px;
+  flex:none;
+  padding:8px 0;
+  border-radius:12px;
+  font-weight:700;
 }
 .kcs {
-    display:flex;
-    gap:6px;
-    flex-wrap:wrap;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
 }
 .gbox .kc {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    width:58px;
-    padding:6px 0;
-    border-radius:12px;
-    gap:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:58px;
+  padding:6px 0;
+  border-radius:12px;
+  gap:0;
 }
 .kc b {
-    font-size:22px;
-    line-height:1.15;
-    font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  font-size:22px;
+  line-height:1.15;
+  font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
 }
 .kc small {
-    font-size:10px;
-    opacity:.75;
+  font-size:10px;
+  opacity:.75;
 }
 .gbox .kc.off {
-    opacity:.38;
-    background:rgba(0,0,0,.35);
+  opacity:.38;
+  background:rgba(0,0,0,.35);
 }
 .gbox .kc.off b {
-    text-decoration:line-through;
+  text-decoration:line-through;
 }
 
 /* ===== Help & dictionary ===== */
 .box.wide {
-    width:min(620px,92vw);
+  width:min(620px,92vw);
 }
 .help {
-    text-align:left;
-    font-size:14.5px;
-    line-height:1.5;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
+  text-align:left;
+  font-size:14.5px;
+  line-height:1.5;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
 }
 .help h3 {
-    margin:8px 0 0;
-    font-size:13px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:#8a5a00;
+  margin:8px 0 0;
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#8a5a00;
 }
 .help p,.help ul{margin:0}.help ul{padding-left:20px}
 .dsearch {
-    padding:10px 16px;
-    border-radius:999px;
-    border:1px solid #cfc7b6;
-    font:inherit;
-    background:#fff;
-    color:var(--ink);
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid #cfc7b6;
+  font:inherit;
+  background:#fff;
+  color:var(--ink);
 }
 .dcount {
-    font-size:12px;
-    opacity:.6;
+  font-size:12px;
+  opacity:.6;
 }
 .dlist {
-    overflow:auto;
-    max-height:50vh;
-    text-align:left;
-    display:flex;
-    flex-direction:column;
+  overflow:auto;
+  max-height:50vh;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
 }
 .dr {
-    display:grid;
-    grid-template-columns:110px 1fr 1.5fr;
-    gap:10px;
-    padding:8px 6px;
-    border-bottom:1px solid #e3dccb;
-    align-items:baseline;
+  display:grid;
+  grid-template-columns:110px 1fr 1.5fr;
+  gap:10px;
+  padding:8px 6px;
+  border-bottom:1px solid #e3dccb;
+  align-items:baseline;
 }
 .dr b{font-size:22px}.dr i{opacity:.6}
 
 .spprev {
-    display:flex;
-    justify-content:center;
-    padding:6px;
+  display:flex;
+  justify-content:center;
+  padding:6px;
 }
 .box .btns {
-    display:flex;
-    gap:10px;
-    justify-content:center;
+  display:flex;
+  gap:10px;
+  justify-content:center;
 }
 .box button.no {
-    background:transparent;
-    color:var(--ink);
-    border:1px solid #b9b19e;
+  background:transparent;
+  color:var(--ink);
+  border:1px solid #b9b19e;
 }
 .chip.flips.zero {
-    cursor:pointer;
+  cursor:pointer;
 }
 .toast .cap {
-    font-size:12px;
-    letter-spacing:.22em;
-    text-transform:uppercase;
-    opacity:.75;
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  opacity:.75;
 }
 .spot .card.o-you {
-    box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 0 3px var(--gold);
+  box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 0 3px var(--gold);
 }
 .spot .card.o-bot {
-    box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 0 3px var(--verm);
+  box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 0 3px var(--verm);
 }
 .grp label small {
-    display:block;
-    opacity:.7;
-    font-size:12px;
-    max-width:560px;
-    margin-top:2px;
+  display:block;
+  opacity:.7;
+  font-size:12px;
+  max-width:560px;
+  margin-top:2px;
 }
 #spgrid {
-    display:flex;
-    flex-direction:column;
-    gap:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 
 
 /* ===== Special cards ===== */
 .sp {
-    flex-direction:column;
-    color:#fff;
-    text-shadow:0 2px 8px rgba(0,0,0,.35);
-    background-size:250% 100%,300% 300%;
-    animation:foil 5s ease-in-out infinite alternate;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.4);
+  flex-direction:column;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.35);
+  background-size:250% 100%,300% 300%;
+  animation:foil 5s ease-in-out infinite alternate;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.4);
 }
 .sp span {
-    display:grid;
-    place-items:center;
-    line-height:1;
+  display:grid;
+  place-items:center;
+  line-height:1;
 }
 .sp svg {
-    width:.95em;
-    height:.95em;
+  width:.95em;
+  height:.95em;
 }
 @keyframes foil{from{background-position:-60% 0,0% 50%}to{background-position:160% 0,100% 50%}}
 .s-shuffle {
-    background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#1e40af,#2563eb,#06b6d4);
+  background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#1e40af,#2563eb,#06b6d4);
 }
 .s-voiced {
-    background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#5b21b6,#7c3aed,#d946ef);
+  background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#5b21b6,#7c3aed,#d946ef);
 }
 .s-basic {
-    background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#047857,#10b981,#2dd4bf);
+  background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#047857,#10b981,#2dd4bf);
 }
 .s-words {
-    background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#b45309,#f59e0b,#fb7185);
+  background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%),linear-gradient(135deg,#b45309,#f59e0b,#fb7185);
 }
 .card.big {
-    width:96px;
-    height:120px;
-    font-size:48px;
-    margin:0 auto;
+  width:96px;
+  height:120px;
+  font-size:48px;
+  margin:0 auto;
 }
 
 </style>
 </head>
 <body>
 <main id="bg">
-    <section id="game">
-        <div id="topbar" class="glass" data-liquid-glass data-lg-bezel="24" data-lg-thickness="30">
-            <div class="brand" title="JPCG">あ</div>
-            <div class="chip me"><span class="lbl">You</span><b id="sc-you" class="score">0</b></div>
-            <div class="vs">vs</div>
-            <div class="chip bot"><span class="lbl">Bot</span><b id="sc-bot" class="score">0</b></div>
-            <div id="turn" class="status"></div>
-            <div id="flipChip" class="chip flips" title="Card flips left this match -- click at 0 to trade a point for one">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-                <b id="flipN">10</b>
-            </div>
-            <button class="ib" id="helpBtn" aria-label="How to play" title="How to play">?</button>
-            <button class="ib" id="dictBtn" aria-label="Dictionary" title="Dictionary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg></button>
-            <button class="ib" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></button>
-        </div>
-        <div id="botbar" class="glass" title="Bot's hand" data-liquid-glass data-lg-bezel="50" data-lg-thickness="45"></div>
-        <div id="board"><div id="stage"></div></div>
-        <div id="options" class="glass" data-liquid-glass data-lg-bezel="50" data-lg-thickness="45"></div>
-    </section>
+  <section id="game">
+    <div id="topbar" class="glass" data-liquid-glass data-lg-bezel="24" data-lg-thickness="30">
+      <div class="brand" title="JPCG">あ</div>
+      <div class="chip me"><span class="lbl">You</span><b id="sc-you" class="score">0</b></div>
+      <div class="vs">vs</div>
+      <div class="chip bot"><span class="lbl">Bot</span><b id="sc-bot" class="score">0</b></div>
+      <div id="turn" class="status"></div>
+      <div id="flipChip" class="chip flips" title="Card flips left this match — click at 0 to trade a point for one">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        <b id="flipN">10</b>
+      </div>
+      <button class="ib" id="helpBtn" aria-label="How to play" title="How to play">?</button>
+      <button class="ib" id="dictBtn" aria-label="Dictionary" title="Dictionary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg></button>
+      <button class="ib" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></button>
+    </div>
+    <div id="botbar" class="glass" title="Bot's hand" data-liquid-glass data-lg-bezel="50" data-lg-thickness="45"></div>
+    <div id="board"><div id="stage"></div></div>
+    <div id="options" class="glass" data-liquid-glass data-lg-bezel="50" data-lg-thickness="45"></div>
+  </section>
 </main>
 
 <div id="setP" class="modal hidden"><div class="gbox" data-liquid-glass data-lg-bezel="40" data-lg-thickness="40">
-    <header><h2>Settings</h2><button class="x" id="close" aria-label="Close">✕</button></header>
-    <div class="scroll">
-        <section class="grp"><h3>Game</h3>
-            <label>Bot difficulty <span><b id="dv">7</b> / 10 <input type="range" id="diff" min="1" max="10" value="7"></span></label>
-            <label>Board spots <select id="nn"><option>12</option><option selected>16</option><option>20</option></select></label>
-            <label>Random background photos <input type="checkbox" id="bgT" checked></label>
-        </section>
-        <section class="grp"><h3>Special cards</h3><div id="spgrid"></div></section>
-        <section class="grp"><h3>Hiragana in play <span id="enCount"></span></h3>
-            <div class="tools"><button id="kAll">All</button><button id="kBasic">Basic only</button></div>
-            <div id="kgrid"></div>
-        </section>
-    </div>
-    <footer><button id="apply">Apply &amp; new game</button></footer>
+  <header><h2>Settings</h2><button class="x" id="close" aria-label="Close">✕</button></header>
+  <div class="scroll">
+    <section class="grp"><h3>Game</h3>
+      <label>Bot difficulty <span><b id="dv">7</b> / 10 <input type="range" id="diff" min="1" max="10" value="7"></span></label>
+      <label>Board spots <select id="nn"><option>12</option><option selected>16</option><option>20</option></select></label>
+      <label>Random background photos <input type="checkbox" id="bgT" checked></label>
+    </section>
+    <section class="grp"><h3>Special cards</h3><div id="spgrid"></div></section>
+    <section class="grp"><h3>Hiragana in play <span id="enCount"></span></h3>
+      <div class="tools"><button id="kAll">All</button><button id="kBasic">Basic only</button></div>
+      <div id="kgrid"></div>
+    </section>
+  </div>
+  <footer><button id="apply">Apply &amp; new game</button></footer>
 </div></div>
 
 <script>
@@ -2064,93 +2064,93 @@ liveT = setInterval(() => schedule(0), ms); } };
 
 <script>
 /* =====================================================================
-    JPCG – Japanese Practice Card Game
-    Sections:
-        1. Hiragana data & word list      7. Match detection
-        2. Helpers & game state           8. Hands, flipping, hints, dragging
-        3. Special cards                  9. Animations & popups
-        4. Card rendering                10. Turn flow, special effects, bot
-        5. Board generation              11. Settings, dictionary, help
-        6. Board building                12. Start-up
-    ===================================================================== */
+   JPCG – Japanese Practice Card Game
+   Sections:
+     1. Hiragana data & word list      7. Match detection
+     2. Helpers & game state           8. Hands, flipping, hints, dragging
+     3. Special cards                  9. Animations & popups
+     4. Card rendering                10. Turn flow, special effects, bot
+     5. Board generation              11. Settings, dictionary, help
+     6. Board building                12. Start-up
+   ===================================================================== */
 
 
 /* ---------------------------------------------------------------------
-    1. Hiragana data & word list
-    --------------------------------------------------------------------- */
+   1. Hiragana data & word list
+   --------------------------------------------------------------------- */
 
 // Consonant columns: [column key, characters, romaji of each character].
 // "1" is the vowel column, "N" is ん on its own.
 const COLUMNS = [
-    ['1', 'あいうえお', ['a', 'i', 'u', 'e', 'o']],
-    ['k', 'かきくけこ', ['ka', 'ki', 'ku', 'ke', 'ko']],
-    ['s', 'さしすせそ', ['sa', 'shi', 'su', 'se', 'so']],
-    ['t', 'たちつてと', ['ta', 'chi', 'tsu', 'te', 'to']],
-    ['n', 'なにぬねの', ['na', 'ni', 'nu', 'ne', 'no']],
-    ['h', 'はひふへほ', ['ha', 'hi', 'fu', 'he', 'ho']],
-    ['m', 'まみむめも', ['ma', 'mi', 'mu', 'me', 'mo']],
-    ['y', 'やゆよ',     ['ya', 'yu', 'yo']],
-    ['r', 'らりるれろ', ['ra', 'ri', 'ru', 're', 'ro']],
-    ['w', 'わを',       ['wa', 'wo']],
-    ['N', 'ん',         ['n']],
-    // voiced (゛) and half-voiced (゜) sounds
-    ['g', 'がぎぐげご', ['ga', 'gi', 'gu', 'ge', 'go']],
-    ['z', 'ざじずぜぞ', ['za', 'ji', 'zu', 'ze', 'zo']],
-    ['d', 'だぢづでど', ['da', 'di', 'du', 'de', 'do']],
-    ['b', 'ばびぶべぼ', ['ba', 'bi', 'bu', 'be', 'bo']],
-    ['p', 'ぱぴぷぺぽ', ['pa', 'pi', 'pu', 'pe', 'po']],
+  ['1', 'あいうえお', ['a', 'i', 'u', 'e', 'o']],
+  ['k', 'かきくけこ', ['ka', 'ki', 'ku', 'ke', 'ko']],
+  ['s', 'さしすせそ', ['sa', 'shi', 'su', 'se', 'so']],
+  ['t', 'たちつてと', ['ta', 'chi', 'tsu', 'te', 'to']],
+  ['n', 'なにぬねの', ['na', 'ni', 'nu', 'ne', 'no']],
+  ['h', 'はひふへほ', ['ha', 'hi', 'fu', 'he', 'ho']],
+  ['m', 'まみむめも', ['ma', 'mi', 'mu', 'me', 'mo']],
+  ['y', 'やゆよ',     ['ya', 'yu', 'yo']],
+  ['r', 'らりるれろ', ['ra', 'ri', 'ru', 're', 'ro']],
+  ['w', 'わを',       ['wa', 'wo']],
+  ['N', 'ん',         ['n']],
+  // voiced (゛) and half-voiced (゜) sounds
+  ['g', 'がぎぐげご', ['ga', 'gi', 'gu', 'ge', 'go']],
+  ['z', 'ざじずぜぞ', ['za', 'ji', 'zu', 'ze', 'zo']],
+  ['d', 'だぢづでど', ['da', 'di', 'du', 'de', 'do']],
+  ['b', 'ばびぶべぼ', ['ba', 'bi', 'bu', 'be', 'bo']],
+  ['p', 'ぱぴぷぺぽ', ['pa', 'pi', 'pu', 'pe', 'po']],
 ];
 const VOICED_COLUMNS = 'gzdbp';
 
 const H = {};     // character -> { col, rom, i }
 const CH = [];    // every character, in order
 COLUMNS.forEach(([col, chars, romaji]) => {
-    [...chars].forEach((ch, k) => {
-        H[ch] = { col, rom: romaji[k], i: CH.length };
-        CH.push(ch);
-    });
+  [...chars].forEach((ch, k) => {
+    H[ch] = { col, rom: romaji[k], i: CH.length };
+    CH.push(ch);
+  });
 });
 const VOICED = new Set(CH.filter(c => VOICED_COLUMNS.includes(H[c].col)));
 
 // The "row" of a character is its vowel (し き い -> "i"). ん has none.
 function vowelOf(ch) {
-    const v = H[ch].rom.slice(-1);
-    return 'aiueo'.includes(v) ? v : null;
+  const v = H[ch].rom.slice(-1);
+  return 'aiueo'.includes(v) ? v : null;
 }
 
 // Word list: "kana=English", separated by ";" or line breaks.
 const WORD_LIST = `
-    あい=love; あお=blue; あか=red; あき=autumn; あさ=morning; あし=foot / leg; あめ=rain;
-    いえ=house; いぬ=dog; いち=one; いけ=pond; いす=chair; いろ=color;
-    うみ=sea; うえ=above; うた=song; うし=cow; うま=horse; うそ=lie;
-    えき=station; おと=sound; おか=hill; おんな=woman; おとこ=man;
-    かお=face; かさ=umbrella; かめ=turtle; かみ=paper / hair; かわ=river; かれ=he;
-    きた=north; くつ=shoes; くち=mouth; くも=cloud; くさ=grass; くろ=black;
-    こえ=voice; こころ=heart; ことり=small bird;
-    さけ=sake / salmon; さかな=fish; さくら=cherry blossom; さる=monkey; さん=three;
-    しお=salt; しろ=white; すし=sushi; すいか=watermelon; すこし=a little;
-    せかい=world; せなか=back; そら=sky;
-    たて=vertical; つき=moon; つくえ=desk; とり=bird; ところ=place;
-    なつ=summer; なに=what; なまえ=name; にく=meat; にわ=garden; ねこ=cat; のり=seaweed;
-    はな=flower; はる=spring; はし=chopsticks; はは=mother; ちち=father; はなし=story;
-    ひと=person; ひる=noon; ひかり=light; ふゆ=winter; ふね=boat; へや=room;
-    ほし=star; ほん=book; ほね=bone; まど=window; まち=town; まめ=bean;
-    みち=road; みせ=shop; みみ=ear; みなと=harbor; むし=bug; もり=forest;
-    やま=mountain; ゆき=snow; よこ=side; よる=night; あまい=sweet;
-    れきし=history; ろく=six; わたし=I / me; あなた=you;
-    かぜ=wind; かがみ=mirror; かご=basket; かぎ=key; かば=hippo; くび=neck;
-    ぎん=silver; ごはん=rice / meal; ごご=afternoon; ぞう=elephant; たび=trip; たべる=to eat;
-    ちず=map; でんわ=telephone; でぐち=exit; だれ=who; どこ=where; どれ=which;
-    ぶた=pig; ばら=rose; ぱん=bread; ぺん=pen; ぱぱ=dad; ぴあの=piano; へび=snake;
-    ぼく=I (male); あぶら=oil; うさぎ=rabbit; たまご=egg; りんご=apple; ともだち=friend;
-    ことば=word; おでん=oden; すべて=all; だいこん=daikon radish; ひげ=beard; ごみ=trash;
-    ぜんぶ=everything
+  あい=love; あお=blue; あか=red; あき=autumn; あさ=morning; あし=foot / leg; あめ=rain;
+  いえ=house; いぬ=dog; いち=one; いけ=pond; いす=chair; いろ=color;
+  うみ=sea; うえ=above; うた=song; うし=cow; うま=horse; うそ=lie;
+  えき=station; おと=sound; おか=hill; おんな=woman; おとこ=man;
+  かお=face; かさ=umbrella; かめ=turtle; かみ=paper / hair; かわ=river; かれ=he;
+  きた=north; くつ=shoes; くち=mouth; くも=cloud; くさ=grass; くろ=black;
+  こえ=voice; こころ=heart; ことり=small bird;
+  さけ=sake / salmon; さかな=fish; さくら=cherry blossom; さる=monkey; さん=three;
+  しお=salt; しろ=white; すし=sushi; すいか=watermelon; すこし=a little;
+  せかい=world; せなか=back; そら=sky;
+  たて=vertical; つき=moon; つくえ=desk; とり=bird; ところ=place;
+  なつ=summer; なに=what; なまえ=name; にく=meat; にわ=garden; ねこ=cat; のり=seaweed;
+  はな=flower; はる=spring; はし=chopsticks; はは=mother; ちち=father; はなし=story;
+  ひと=person; ひる=noon; ひかり=light; ふゆ=winter; ふね=boat; へや=room;
+  ほし=star; ほん=book; ほね=bone; まど=window; まち=town; まめ=bean;
+  みち=road; みせ=shop; みみ=ear; みなと=harbor; むし=bug; もり=forest;
+  やま=mountain; ゆき=snow; よこ=side; よる=night; あまい=sweet;
+  れきし=history; ろく=six; わたし=I / me; あなた=you;
+  かぜ=wind; かがみ=mirror; かご=basket; かぎ=key; かば=hippo; くび=neck;
+  ぎん=silver; ごはん=rice / meal; ごご=afternoon; ぞう=elephant; たび=trip; たべる=to eat;
+  ちず=map; でんわ=telephone; でぐち=exit; だれ=who; どこ=where; どれ=which;
+  ぶた=pig; ばら=rose; ぱん=bread; ぺん=pen; ぱぱ=dad; ぴあの=piano; へび=snake;
+  ぼく=I (male); あぶら=oil; うさぎ=rabbit; たまご=egg; りんご=apple; ともだち=friend;
+  ことば=word; おでん=oden; すべて=all; だいこん=daikon radish; ひげ=beard; ごみ=trash;
+  ぜんぶ=everything
 `;
 
 const ALL_WORDS = {};   // every word in the list
 WORD_LIST.split(/[;\n]/).map(s => s.trim()).filter(Boolean).forEach(entry => {
-    const [word, english] = entry.split('=');
-    if (word.length > 1 && [...word].every(c => H[c])) ALL_WORDS[word] = english;
+  const [word, english] = entry.split('=');
+  if (word.length > 1 && [...word].every(c => H[c])) ALL_WORDS[word] = english;
 });
 
 // Characters currently enabled in the settings, the draw pool, and the
@@ -2160,18 +2160,18 @@ let POOL = CH;
 const WORDS = {};
 
 function applyPool() {
-    POOL = CH.filter(c => ENABLED.has(c));
-    for (const w in WORDS) delete WORDS[w];
-    for (const w in ALL_WORDS) {
-        if ([...w].every(c => ENABLED.has(c))) WORDS[w] = ALL_WORDS[w];
-    }
+  POOL = CH.filter(c => ENABLED.has(c));
+  for (const w in WORDS) delete WORDS[w];
+  for (const w in ALL_WORDS) {
+    if ([...w].every(c => ENABLED.has(c))) WORDS[w] = ALL_WORDS[w];
+  }
 }
 applyPool();
 
 
 /* ---------------------------------------------------------------------
-    2. Helpers & game state
-    --------------------------------------------------------------------- */
+   2. Helpers & game state
+   --------------------------------------------------------------------- */
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -2179,20 +2179,20 @@ const rnd = list => list[Math.random() * list.length | 0];
 const romaji = word => [...word].map(c => H[c].rom).join(' ');
 
 const S = {
-    gid: 0,                        // game id, bumped on every new game
-    board: [],                     // character on each spot (or null)
-    own: [],                       // 'you' | 'bot' owner of each placed card
-    lit: [],                       // true once a card was part of a scoring match
-    hands: { you: [], bot: [] },
-    score: { you: 0, bot: 0 },
-    turn: 'you',
-    busy: true,                    // true while animations / the bot are running
-    over: false,
-    sel: null,                     // selected board spot (click-to-place)
-    rc: 0.25,                      // bot randomness (set by the difficulty slider)
-    n: 16,                         // number of board spots
-    flips: 10,                     // card flips left this match
-    dirty: false,                  // hands need re-syncing with the settings
+  gid: 0,                        // game id, bumped on every new game
+  board: [],                     // character on each spot (or null)
+  own: [],                       // 'you' | 'bot' owner of each placed card
+  lit: [],                       // true once a card was part of a scoring match
+  hands: { you: [], bot: [] },
+  score: { you: 0, bot: 0 },
+  turn: 'you',
+  busy: true,                    // true while animations / the bot are running
+  over: false,
+  sel: null,                     // selected board spot (click-to-place)
+  rc: 0.25,                      // bot randomness (set by the difficulty slider)
+  n: 16,                         // number of board spots
+  flips: 10,                     // card flips left this match
+  dirty: false,                  // hands need re-syncing with the settings
 };
 
 const MAX_FLIPS = 10;
@@ -2202,10 +2202,10 @@ const BOT_SPECIAL_RANDOMNESS = 0.5;  // how strongly the bot's randomness applie
 
 // Awaits a promise but aborts the running flow if a new game was started meanwhile.
 async function guard(promise) {
-    const gid = S.gid;
-    const result = await promise;
-    if (gid !== S.gid) throw 0;
-    return result;
+  const gid = S.gid;
+  const result = await promise;
+  if (gid !== S.gid) throw 0;
+  return result;
 }
 
 let spots = [];      // DOM element of each board spot
@@ -2216,72 +2216,72 @@ let botEls = [];     // DOM elements of the bot's hand
 const canPlay = () => S.turn === 'you' && !S.busy && !S.over;
 
 function rectOf(el, fontSize) {
-    const r = el.getBoundingClientRect();
-    return {
-        left: r.left, top: r.top, width: r.width, height: r.height,
-        fs: fontSize || parseFloat(getComputedStyle(el).fontSize),
-    };
+  const r = el.getBoundingClientRect();
+  return {
+    left: r.left, top: r.top, width: r.width, height: r.height,
+    fs: fontSize || parseFloat(getComputedStyle(el).fontSize),
+  };
 }
 
 // Opens a popup. Add "closable" to `cls` to allow closing by clicking outside it.
 function modal(html, cls = '') {
-    const closable = cls.includes('closable');
-    const m = document.createElement('div');
-    m.className = 'modal' + (closable ? ' closable' : '');
-    m.innerHTML = `<div class="box ${cls}">${html}</div>`;
-    document.body.append(m);
-    if (closable) m.onclick = e => { if (e.target === m) m.remove(); };
-    return m;
+  const closable = cls.includes('closable');
+  const m = document.createElement('div');
+  m.className = 'modal' + (closable ? ' closable' : '');
+  m.innerHTML = `<div class="box ${cls}">${html}</div>`;
+  document.body.append(m);
+  if (closable) m.onclick = e => { if (e.target === m) m.remove(); };
+  return m;
 }
 
 // Small message below the top bar.
 function note(text) {
-    document.querySelectorAll('.note').forEach(n => n.remove());
-    const n = document.createElement('div');
-    n.className = 'note';
-    n.textContent = text;
-    document.body.append(n);
-    n.animate([
-        { opacity: 0, transform: 'translate(-50%,-8px)' },
-        { opacity: 1, transform: 'translate(-50%,0)', offset: 0.12 },
-        { opacity: 1, offset: 0.85 },
-        { opacity: 0 },
-    ], { duration: 2400 }).finished.then(() => n.remove());
+  document.querySelectorAll('.note').forEach(n => n.remove());
+  const n = document.createElement('div');
+  n.className = 'note';
+  n.textContent = text;
+  document.body.append(n);
+  n.animate([
+    { opacity: 0, transform: 'translate(-50%,-8px)' },
+    { opacity: 1, transform: 'translate(-50%,0)', offset: 0.12 },
+    { opacity: 1, offset: 0.85 },
+    { opacity: 0 },
+  ], { duration: 2400 }).finished.then(() => n.remove());
 }
 
 
 /* ---------------------------------------------------------------------
-    3. Special cards
-    A special card is stored in a hand as the string "S:<type>".
-    --------------------------------------------------------------------- */
+   3. Special cards
+   A special card is stored in a hand as the string "S:<type>".
+   --------------------------------------------------------------------- */
 
 const SHUFFLE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
 
 const SPECIALS = {
-    shuffle: {
-        icon: SHUFFLE_ICON,
-        title: 'Shuffle',
-        desc: 'Randomly shuffles every card on the board between the spots that are taken. Empty spots stay empty, and every card keeps its owner and colour.',
-        none: 'You need at least 2 cards on the board to shuffle.',
-    },
-    voiced: {
-        icon: '゛',
-        title: 'Purge ゛ ゜',
-        desc: 'Removes every card carrying a ゛ or ゜ mark (が, ぱ, ...) from the board.',
-        none: 'There are no cards with ゛ or ゜ on the board.',
-    },
-    basic: {
-        icon: 'あ',
-        title: 'Purge basic hiragana',
-        desc: 'Removes every regular hiragana card (あ, か, ...) from the board and leaves the marked ones.',
-        none: 'There are no regular hiragana cards on the board.',
-    },
-    words: {
-        icon: '語',
-        title: 'Purge words',
-        desc: 'Removes every card that is part of a word currently formed on the board.',
-        none: 'There are no words on the board right now.',
-    },
+  shuffle: {
+    icon: SHUFFLE_ICON,
+    title: 'Shuffle',
+    desc: 'Randomly shuffles every card on the board between the spots that are taken. Empty spots stay empty, and every card keeps its owner and colour.',
+    none: 'You need at least 2 cards on the board to shuffle.',
+  },
+  voiced: {
+    icon: '゛',
+    title: 'Purge ゛ ゜',
+    desc: 'Removes every card carrying a ゛ or ゜ mark (が, ぱ, …) from the board.',
+    none: 'There are no cards with ゛ or ゜ on the board.',
+  },
+  basic: {
+    icon: 'あ',
+    title: 'Purge basic hiragana',
+    desc: 'Removes every regular hiragana card (あ, か, …) from the board and leaves the marked ones.',
+    none: 'There are no regular hiragana cards on the board.',
+  },
+  words: {
+    icon: '語',
+    title: 'Purge words',
+    desc: 'Removes every card that is part of a word currently formed on the board.',
+    none: 'There are no words on the board right now.',
+  },
 };
 
 let ENABLED_SPECIALS = new Set(Object.keys(SPECIALS));
@@ -2291,23 +2291,23 @@ const specialType = card => card.slice(2);
 
 // Is this hand card allowed by the current settings?
 const isAllowed = card => isSpecial(card)
-    ? ENABLED_SPECIALS.has(specialType(card))
-    : ENABLED.has(card);
+  ? ENABLED_SPECIALS.has(specialType(card))
+  : ENABLED.has(card);
 
 // Draws a random card for a hand: usually a hiragana, sometimes a special card.
 function draw(hand) {
-    const types = [...ENABLED_SPECIALS];
-    const specialsInHand = hand.filter(isSpecial).length;
-    if (types.length && specialsInHand < MAX_SPECIALS_IN_HAND && Math.random() < SPECIAL_DRAW_CHANCE) {
-        return 'S:' + rnd(types);
-    }
-    return rnd(POOL);
+  const types = [...ENABLED_SPECIALS];
+  const specialsInHand = hand.filter(isSpecial).length;
+  if (types.length && specialsInHand < MAX_SPECIALS_IN_HAND && Math.random() < SPECIAL_DRAW_CHANCE) {
+    return 'S:' + rnd(types);
+  }
+  return rnd(POOL);
 }
 
 function newHand() {
-    const hand = [];
-    for (let i = 0; i < 7; i++) hand.push(draw(hand));
-    return hand;
+  const hand = [];
+  for (let i = 0; i < 7; i++) hand.push(draw(hand));
+  return hand;
 }
 
 // Indexes of all spots that currently hold a card.
@@ -2315,439 +2315,439 @@ const takenSpots = () => S.board.map((c, i) => c ? i : -1).filter(i => i >= 0);
 
 // Every spot that is part of at least one word formed on the board.
 function wordSpots(board) {
-    const result = new Set();
-    const path = [];
-    const visited = new Set();
+  const result = new Set();
+  const path = [];
+  const visited = new Set();
 
-    const walk = spot => {
-        path.push(spot);
-        visited.add(spot);
-        if (path.length > 1 && WORDS[path.map(i => board[i]).join('')]) {
-            path.forEach(i => result.add(i));
-        }
-        if (path.length < 7) {
-            for (const next of ADJ[spot]) {
-                if (board[next] && !visited.has(next)) walk(next);
-            }
-        }
-        path.pop();
-        visited.delete(spot);
-    };
+  const walk = spot => {
+    path.push(spot);
+    visited.add(spot);
+    if (path.length > 1 && WORDS[path.map(i => board[i]).join('')]) {
+      path.forEach(i => result.add(i));
+    }
+    if (path.length < 7) {
+      for (const next of ADJ[spot]) {
+        if (board[next] && !visited.has(next)) walk(next);
+      }
+    }
+    path.pop();
+    visited.delete(spot);
+  };
 
-    board.forEach((card, spot) => { if (card) walk(spot); });
-    return result;
+  board.forEach((card, spot) => { if (card) walk(spot); });
+  return result;
 }
 
 // Spots a special card would affect right now.
 function specialTargets(type) {
-    const taken = takenSpots();
-    if (type === 'shuffle') return taken;
-    if (type === 'voiced') return taken.filter(i => VOICED.has(S.board[i]));
-    if (type === 'basic') return taken.filter(i => !VOICED.has(S.board[i]));
-    return [...wordSpots(S.board)];   // 'words'
+  const taken = takenSpots();
+  if (type === 'shuffle') return taken;
+  if (type === 'voiced') return taken.filter(i => VOICED.has(S.board[i]));
+  if (type === 'basic') return taken.filter(i => !VOICED.has(S.board[i]));
+  return [...wordSpots(S.board)];   // 'words'
 }
 
 // Can the special card do anything right now?
 const specialUsable = type =>
-    type === 'shuffle' ? specialTargets(type).length >= 2 : specialTargets(type).length > 0;
+  type === 'shuffle' ? specialTargets(type).length >= 2 : specialTargets(type).length > 0;
 
 
 /* ---------------------------------------------------------------------
-    4. Card rendering
-    --------------------------------------------------------------------- */
+   4. Card rendering
+   --------------------------------------------------------------------- */
 
 const GRAY_BG = 'linear-gradient(135deg,#d4d7de,#9ba1ae)';                // placed, not matched yet
 const BOT_BG = 'linear-gradient(135deg,hsl(8 85% 82%),hsl(352 78% 62%))';  // matched by the bot
 
 // Every hiragana has its own pastel gradient.
 function cardBg(ch) {
-    const hue = (H[ch].i * 47) % 360;
-    return `linear-gradient(135deg,hsl(${hue} 85% 84%),hsl(${(hue + 55) % 360} 80% 70%))`;
+  const hue = (H[ch].i * 47) % 360;
+  return `linear-gradient(135deg,hsl(${hue} 85% 84%),hsl(${(hue + 55) % 360} 80% 70%))`;
 }
 
 function mkSpecial(type, cls = '') {
-    const card = document.createElement('div');
-    card.className = `card sp s-${type} ${cls}`;
-    card.dataset.sp = type;
-    card.innerHTML = `<span>${SPECIALS[type].icon}</span>`;
-    return card;
+  const card = document.createElement('div');
+  card.className = `card sp s-${type} ${cls}`;
+  card.dataset.sp = type;
+  card.innerHTML = `<span>${SPECIALS[type].icon}</span>`;
+  return card;
 }
 
 function mkCard(ch, cls = '') {
-    if (isSpecial(ch)) return mkSpecial(specialType(ch), cls);
-    const card = document.createElement('div');
-    card.className = 'card ' + cls;
-    card.style.background = cardBg(ch);
-    card.dataset.ch = ch;
-    const face = document.createElement('span');
-    face.textContent = ch;
-    card.append(face);
-    return card;
+  if (isSpecial(ch)) return mkSpecial(specialType(ch), cls);
+  const card = document.createElement('div');
+  card.className = 'card ' + cls;
+  card.style.background = cardBg(ch);
+  card.dataset.ch = ch;
+  const face = document.createElement('span');
+  face.textContent = ch;
+  card.append(face);
+  return card;
 }
 
 // Colours a card on the board: grey until it scores, then its owner's colour.
 function paintSpot(i) {
-    const card = spots[i].firstChild;
-    if (!card || !card.classList) return;
-    card.classList.remove('o-you', 'o-bot');
-    card.classList.add('o-' + S.own[i]);
-    if (!S.lit[i]) card.style.background = GRAY_BG;
-    else if (S.own[i] === 'bot') card.style.background = BOT_BG;
-    else card.style.background = cardBg(S.board[i]);
+  const card = spots[i].firstChild;
+  if (!card || !card.classList) return;
+  card.classList.remove('o-you', 'o-bot');
+  card.classList.add('o-' + S.own[i]);
+  if (!S.lit[i]) card.style.background = GRAY_BG;
+  else if (S.own[i] === 'bot') card.style.background = BOT_BG;
+  else card.style.background = cardBg(S.board[i]);
 }
 
 
 /* ---------------------------------------------------------------------
-    5. Board generation
-    Random points, joined by random strings that never cross each other,
-    never touch other spots, and always keep the whole board connected.
-    --------------------------------------------------------------------- */
+   5. Board generation
+   Random points, joined by random strings that never cross each other,
+   never touch other spots, and always keep the whole board connected.
+   --------------------------------------------------------------------- */
 
 // Distance from point p to the segment a-b.
 function distToSegment(p, a, b) {
-    const dx = b.x - a.x, dy = b.y - a.y;
-    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
-    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
 }
 
 const orientation = (a, b, c) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
 
 // Do segments a-b and c-d cross?
 const segmentsCross = (a, b, c, d) =>
-    orientation(a, b, c) !== orientation(a, b, d) && orientation(c, d, a) !== orientation(c, d, b);
+  orientation(a, b, c) !== orientation(a, b, d) && orientation(c, d, a) !== orientation(c, d, b);
 
 // Is the graph with `count` nodes and the given edges fully connected?
 function isConnected(count, edges) {
-    const neighbours = Array.from({ length: count }, () => []);
-    edges.forEach(([a, b]) => { neighbours[a].push(b); neighbours[b].push(a); });
-    const seen = new Set([0]);
-    const stack = [0];
-    while (stack.length) {
-        for (const next of neighbours[stack.pop()]) {
-            if (!seen.has(next)) { seen.add(next); stack.push(next); }
-        }
+  const neighbours = Array.from({ length: count }, () => []);
+  edges.forEach(([a, b]) => { neighbours[a].push(b); neighbours[b].push(a); });
+  const seen = new Set([0]);
+  const stack = [0];
+  while (stack.length) {
+    for (const next of neighbours[stack.pop()]) {
+      if (!seen.has(next)) { seen.add(next); stack.push(next); }
     }
-    return seen.size === count;
+  }
+  return seen.size === count;
 }
 
 function genBoard(count) {
-    let minDistance = count > 16 ? 120 : count > 12 ? 136 : 150;
+  let minDistance = count > 16 ? 120 : count > 12 ? 136 : 150;
 
-    for (let attempt = 1; ; attempt++) {
-        if (attempt % 20 === 0) minDistance -= 4;   // relax if placement keeps failing
+  for (let attempt = 1; ; attempt++) {
+    if (attempt % 20 === 0) minDistance -= 4;   // relax if placement keeps failing
 
-        // 1. scatter the points
-        const pts = [];
-        for (let t = 0; t < 3000 && pts.length < count; t++) {
-            const p = { x: 60 + Math.random() * 880, y: 60 + Math.random() * 480 };
-            if (pts.every(q => Math.hypot(p.x - q.x, p.y - q.y) > minDistance)) pts.push(p);
-        }
-        if (pts.length < count) continue;
-
-        // 2. candidate strings, shortest (with some jitter) first
-        const candidates = [];
-        for (let i = 0; i < count; i++) {
-            for (let j = i + 1; j < count; j++) {
-                const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-                if (d < 340) candidates.push([i, j, d * (0.75 + Math.random() * 0.5)]);
-            }
-        }
-        candidates.sort((a, b) => a[2] - b[2]);
-
-        // 3. add a string only if it is clean
-        let edges = [];
-        for (const [i, j] of candidates) {
-            const touchesOtherSpot = pts.some((p, k) => k !== i && k !== j && distToSegment(p, pts[i], pts[j]) < 64);
-            if (touchesOtherSpot) continue;
-
-            let clean = true;
-            for (const [a, b] of edges) {
-                const sharesEnd = a === i || a === j || b === i || b === j;
-                if (sharesEnd) {
-                    // two strings leaving the same spot must not run almost parallel
-                    const shared = (a === i || b === i) ? i : j;
-                    const newEnd = shared === i ? j : i;
-                    const oldEnd = a === shared ? b : a;
-                    const v1 = [pts[newEnd].x - pts[shared].x, pts[newEnd].y - pts[shared].y];
-                    const v2 = [pts[oldEnd].x - pts[shared].x, pts[oldEnd].y - pts[shared].y];
-                    const cos = (v1[0] * v2[0] + v1[1] * v2[1]) / Math.hypot(...v1) / Math.hypot(...v2);
-                    if (cos > 0.9) { clean = false; break; }
-                } else if (segmentsCross(pts[i], pts[j], pts[a], pts[b])) {
-                    clean = false;
-                    break;
-                }
-            }
-            if (clean) edges.push([i, j]);
-        }
-        if (!isConnected(count, edges)) continue;
-
-        // 4. thin the board out: drop some long strings while it stays connected
-        const length = e => Math.hypot(pts[e[0]].x - pts[e[1]].x, pts[e[0]].y - pts[e[1]].y);
-        for (const edge of [...edges].sort((a, b) => length(b) - length(a))) {
-            if (Math.random() < 0.4) {
-                const rest = edges.filter(x => x !== edge);
-                if (isConnected(count, rest)) edges = rest;
-            }
-        }
-        return { pts, edges };
+    // 1. scatter the points
+    const pts = [];
+    for (let t = 0; t < 3000 && pts.length < count; t++) {
+      const p = { x: 60 + Math.random() * 880, y: 60 + Math.random() * 480 };
+      if (pts.every(q => Math.hypot(p.x - q.x, p.y - q.y) > minDistance)) pts.push(p);
     }
+    if (pts.length < count) continue;
+
+    // 2. candidate strings, shortest (with some jitter) first
+    const candidates = [];
+    for (let i = 0; i < count; i++) {
+      for (let j = i + 1; j < count; j++) {
+        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+        if (d < 340) candidates.push([i, j, d * (0.75 + Math.random() * 0.5)]);
+      }
+    }
+    candidates.sort((a, b) => a[2] - b[2]);
+
+    // 3. add a string only if it is clean
+    let edges = [];
+    for (const [i, j] of candidates) {
+      const touchesOtherSpot = pts.some((p, k) => k !== i && k !== j && distToSegment(p, pts[i], pts[j]) < 64);
+      if (touchesOtherSpot) continue;
+
+      let clean = true;
+      for (const [a, b] of edges) {
+        const sharesEnd = a === i || a === j || b === i || b === j;
+        if (sharesEnd) {
+          // two strings leaving the same spot must not run almost parallel
+          const shared = (a === i || b === i) ? i : j;
+          const newEnd = shared === i ? j : i;
+          const oldEnd = a === shared ? b : a;
+          const v1 = [pts[newEnd].x - pts[shared].x, pts[newEnd].y - pts[shared].y];
+          const v2 = [pts[oldEnd].x - pts[shared].x, pts[oldEnd].y - pts[shared].y];
+          const cos = (v1[0] * v2[0] + v1[1] * v2[1]) / Math.hypot(...v1) / Math.hypot(...v2);
+          if (cos > 0.9) { clean = false; break; }
+        } else if (segmentsCross(pts[i], pts[j], pts[a], pts[b])) {
+          clean = false;
+          break;
+        }
+      }
+      if (clean) edges.push([i, j]);
+    }
+    if (!isConnected(count, edges)) continue;
+
+    // 4. thin the board out: drop some long strings while it stays connected
+    const length = e => Math.hypot(pts[e[0]].x - pts[e[1]].x, pts[e[0]].y - pts[e[1]].y);
+    for (const edge of [...edges].sort((a, b) => length(b) - length(a))) {
+      if (Math.random() < 0.4) {
+        const rest = edges.filter(x => x !== edge);
+        if (isConnected(count, rest)) edges = rest;
+      }
+    }
+    return { pts, edges };
+  }
 }
 
 
 /* ---------------------------------------------------------------------
-    6. Board building
-    --------------------------------------------------------------------- */
+   6. Board building
+   --------------------------------------------------------------------- */
 
 function buildBoard() {
-    const { pts, edges } = genBoard(S.n);
-    ADJ = pts.map(() => []);
-    edges.forEach(([a, b]) => { ADJ[a].push(b); ADJ[b].push(a); });
+  const { pts, edges } = genBoard(S.n);
+  ADJ = pts.map(() => []);
+  edges.forEach(([a, b]) => { ADJ[a].push(b); ADJ[b].push(a); });
 
-    // strings: a dark line under a white one
-    const lines = edges.map(([a, b]) => {
-        const pos = `x1="${pts[a].x}" y1="${pts[a].y}" x2="${pts[b].x}" y2="${pts[b].y}" stroke-linecap="round"`;
-        return `<line ${pos} stroke="rgba(0,0,0,.3)" stroke-width="8"/><line ${pos} stroke="#fff" stroke-width="4"/>`;
-    }).join('');
-    const stage = $('stage');
-    stage.innerHTML = `<svg viewBox="0 0 1000 600">${lines}</svg>`;
+  // strings: a dark line under a white one
+  const lines = edges.map(([a, b]) => {
+    const pos = `x1="${pts[a].x}" y1="${pts[a].y}" x2="${pts[b].x}" y2="${pts[b].y}" stroke-linecap="round"`;
+    return `<line ${pos} stroke="rgba(0,0,0,.3)" stroke-width="8"/><line ${pos} stroke="#fff" stroke-width="4"/>`;
+  }).join('');
+  const stage = $('stage');
+  stage.innerHTML = `<svg viewBox="0 0 1000 600">${lines}</svg>`;
 
-    // spots
-    spots = pts.map((p, i) => {
-        const spot = document.createElement('div');
-        spot.className = 'spot';
-        spot.style.left = `calc(${p.x - 36} * var(--u))`;
-        spot.style.top = `calc(${p.y - 36} * var(--u))`;
-        spot.onclick = () => {
-            if (S.board[i]) { flip(spot.firstChild); return; }   // peek at a placed card
-            if (!canPlay()) return;
-            S.sel = S.sel === i ? null : i;
-            markSelected();
-        };
-        stage.append(spot);
-        return spot;
-    });
-    fitBoard();
+  // spots
+  spots = pts.map((p, i) => {
+    const spot = document.createElement('div');
+    spot.className = 'spot';
+    spot.style.left = `calc(${p.x - 36} * var(--u))`;
+    spot.style.top = `calc(${p.y - 36} * var(--u))`;
+    spot.onclick = () => {
+      if (S.board[i]) { flip(spot.firstChild); return; }   // peek at a placed card
+      if (!canPlay()) return;
+      S.sel = S.sel === i ? null : i;
+      markSelected();
+    };
+    stage.append(spot);
+    return spot;
+  });
+  fitBoard();
 }
 
 // Sizes the board to the available space, keeping the 1000x600 aspect ratio.
 function fitBoard() {
-    const area = $('board');
-    const width = Math.min(area.clientWidth, area.clientHeight * 1000 / 600);
-    const stage = $('stage');
-    stage.style.width = width + 'px';
-    stage.style.height = width * 0.6 + 'px';
-    U = width / 1000;
-    stage.style.setProperty('--u', U + 'px');
+  const area = $('board');
+  const width = Math.min(area.clientWidth, area.clientHeight * 1000 / 600);
+  const stage = $('stage');
+  stage.style.width = width + 'px';
+  stage.style.height = width * 0.6 + 'px';
+  U = width / 1000;
+  stage.style.setProperty('--u', U + 'px');
 }
 addEventListener('resize', fitBoard);
 
 function markSelected() {
-    spots.forEach((spot, i) => spot.classList.toggle('sel', i === S.sel));
+  spots.forEach((spot, i) => spot.classList.toggle('sel', i === S.sel));
 }
 
 
 /* ---------------------------------------------------------------------
-    7. Match detection
-    Looks for every constellation that includes the card just placed:
-        - column / identical letters: connected cards of the same consonant column (1 point each)
-        - row: connected cards with the same vowel (half a point each, rounded down)
-        - word: a connected path spelling a word, either direction (2 points per letter)
-    --------------------------------------------------------------------- */
+   7. Match detection
+   Looks for every constellation that includes the card just placed:
+     - column / identical letters: connected cards of the same consonant column (1 point each)
+     - row: connected cards with the same vowel (half a point each, rounded down)
+     - word: a connected path spelling a word, either direction (2 points per letter)
+   --------------------------------------------------------------------- */
 
 // Connected group around `start` made of cards that share the same key.
 function connectedGroup(board, start, keyOf) {
-    const key = keyOf(board[start]);
-    const seen = new Set([start]);
-    const queue = [start];
-    const group = [];
-    while (queue.length) {
-        const spot = queue.shift();
-        group.push(spot);
-        for (const next of ADJ[spot]) {
-            if (board[next] && !seen.has(next) && keyOf(board[next]) === key) {
-                seen.add(next);
-                queue.push(next);
-            }
-        }
+  const key = keyOf(board[start]);
+  const seen = new Set([start]);
+  const queue = [start];
+  const group = [];
+  while (queue.length) {
+    const spot = queue.shift();
+    group.push(spot);
+    for (const next of ADJ[spot]) {
+      if (board[next] && !seen.has(next) && keyOf(board[next]) === key) {
+        seen.add(next);
+        queue.push(next);
+      }
     }
-    return group;
+  }
+  return group;
 }
 
 function evaluate(board, placed) {
-    const parts = [];
-    const ch = board[placed];
+  const parts = [];
+  const ch = board[placed];
 
-    // column (or a run of identical letters)
-    const column = connectedGroup(board, placed, c => H[c].col);
-    if (column.length > 1) {
-        parts.push({
-            type: column.every(i => board[i] === ch) ? 'run' : 'col',
-            nodes: column,
-            pts: column.length,
-            col: H[ch].col,
-            chars: column.map(i => board[i]),
+  // column (or a run of identical letters)
+  const column = connectedGroup(board, placed, c => H[c].col);
+  if (column.length > 1) {
+    parts.push({
+      type: column.every(i => board[i] === ch) ? 'run' : 'col',
+      nodes: column,
+      pts: column.length,
+      col: H[ch].col,
+      chars: column.map(i => board[i]),
+    });
+  }
+
+  // row (same vowel)
+  const vowel = vowelOf(ch);
+  if (vowel) {
+    const row = connectedGroup(board, placed, c => vowelOf(c));
+    if (row.length > 1) {
+      parts.push({
+        type: 'row',
+        nodes: row,
+        pts: Math.floor(row.length / 2),
+        col: vowel,
+        chars: row.map(i => board[i]),
+      });
+    }
+  }
+
+  // words: every simple path (up to 7 cards) that spells a word and includes the new card
+  const found = new Map();
+  const path = [];
+  const visited = new Set();
+  const walk = spot => {
+    path.push(spot);
+    visited.add(spot);
+    if (path.length > 1) {
+      const word = path.map(i => board[i]).join('');
+      if (WORDS[word] && path.includes(placed)) {
+        const forward = path.join(',');
+        const backward = [...path].reverse().join(',');
+        found.set(forward < backward ? forward : backward, {
+          type: 'word', w: word, nodes: [...path], pts: 2 * word.length,
         });
+      }
     }
-
-    // row (same vowel)
-    const vowel = vowelOf(ch);
-    if (vowel) {
-        const row = connectedGroup(board, placed, c => vowelOf(c));
-        if (row.length > 1) {
-            parts.push({
-                type: 'row',
-                nodes: row,
-                pts: Math.floor(row.length / 2),
-                col: vowel,
-                chars: row.map(i => board[i]),
-            });
-        }
+    if (path.length < 7) {
+      for (const next of ADJ[spot]) {
+        if (board[next] && !visited.has(next)) walk(next);
+      }
     }
+    path.pop();
+    visited.delete(spot);
+  };
+  board.forEach((card, spot) => { if (card) walk(spot); });
+  found.forEach(f => parts.push(f));
 
-    // words: every simple path (up to 7 cards) that spells a word and includes the new card
-    const found = new Map();
-    const path = [];
-    const visited = new Set();
-    const walk = spot => {
-        path.push(spot);
-        visited.add(spot);
-        if (path.length > 1) {
-            const word = path.map(i => board[i]).join('');
-            if (WORDS[word] && path.includes(placed)) {
-                const forward = path.join(',');
-                const backward = [...path].reverse().join(',');
-                found.set(forward < backward ? forward : backward, {
-                    type: 'word', w: word, nodes: [...path], pts: 2 * word.length,
-                });
-            }
-        }
-        if (path.length < 7) {
-            for (const next of ADJ[spot]) {
-                if (board[next] && !visited.has(next)) walk(next);
-            }
-        }
-        path.pop();
-        visited.delete(spot);
-    };
-    board.forEach((card, spot) => { if (card) walk(spot); });
-    found.forEach(f => parts.push(f));
-
-    return { parts, total: parts.reduce((sum, p) => sum + p.pts, 0) };
+  return { parts, total: parts.reduce((sum, p) => sum + p.pts, 0) };
 }
 
 
 /* ---------------------------------------------------------------------
-    8. Hands, flipping, hints, dragging
-    --------------------------------------------------------------------- */
+   8. Hands, flipping, hints, dragging
+   --------------------------------------------------------------------- */
 
 function renderHand(newIndex) {
-    const bar = $('options');
-    const scroll = bar.scrollLeft;
-    bar.querySelectorAll('.card').forEach(c => c.remove());   // keep the glass canvas
-    S.hands.you.forEach((card, i) => {
-        const el = mkCard(card, 'hc');
-        bindDrag(el, i);
-        if (i === newIndex) {
-            el.animate(
-                [{ transform: 'scale(0) translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-                { duration: 450, easing: 'cubic-bezier(.2,1.4,.4,1)' });
-        }
-        bar.append(el);
-    });
-    bar.scrollLeft = scroll;
+  const bar = $('options');
+  const scroll = bar.scrollLeft;
+  bar.querySelectorAll('.card').forEach(c => c.remove());   // keep the glass canvas
+  S.hands.you.forEach((card, i) => {
+    const el = mkCard(card, 'hc');
+    bindDrag(el, i);
+    if (i === newIndex) {
+      el.animate(
+        [{ transform: 'scale(0) translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 450, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+    }
+    bar.append(el);
+  });
+  bar.scrollLeft = scroll;
 }
 
 function renderBot() {
-    const bar = $('botbar');
-    const scroll = bar.scrollLeft;
-    bar.querySelectorAll('.card').forEach(c => c.remove());
-    botEls = S.hands.bot.map(card => {
-        const el = mkCard(card, 'mini');
-        bar.append(el);
-        return el;
-    });
-    bar.scrollLeft = scroll;
+  const bar = $('botbar');
+  const scroll = bar.scrollLeft;
+  bar.querySelectorAll('.card').forEach(c => c.remove());
+  botEls = S.hands.bot.map(card => {
+    const el = mkCard(card, 'mini');
+    bar.append(el);
+    return el;
+  });
+  bar.scrollLeft = scroll;
 }
 
 // If settings changed, swap now-disabled cards in both hands for allowed ones.
 // While an animation is running the swap waits until the turn changes.
 function syncHands(force) {
-    if (S.busy && !force) { S.dirty = true; return; }
-    let changed = false;
-    for (const who of ['you', 'bot']) {
-        S.hands[who] = S.hands[who].map(card => {
-            if (isAllowed(card)) return card;
-            changed = true;
-            return rnd(POOL);
-        });
-    }
-    S.dirty = false;
-    if (changed) { renderHand(-1); renderBot(); }
-    refreshHints();
+  if (S.busy && !force) { S.dirty = true; return; }
+  let changed = false;
+  for (const who of ['you', 'bot']) {
+    S.hands[who] = S.hands[who].map(card => {
+      if (isAllowed(card)) return card;
+      changed = true;
+      return rnd(POOL);
+    });
+  }
+  S.dirty = false;
+  if (changed) { renderHand(-1); renderBot(); }
+  refreshHints();
 }
 
 /* --- flip counter --- */
 
 function updateFlips() {
-    $('flipN').textContent = S.flips;
-    $('flipChip').classList.toggle('zero', S.flips <= 0);
-    $('flipChip').classList.toggle('low', S.flips <= 3);
-    $('flipChip').animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 300 });
+  $('flipN').textContent = S.flips;
+  $('flipChip').classList.toggle('zero', S.flips <= 0);
+  $('flipChip').classList.toggle('low', S.flips <= 3);
+  $('flipChip').animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 300 });
 }
 
 function noFlipsLeft() {
-    $('flipChip').animate([
-        { transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
-        { transform: 'translateX(6px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(0)' },
-    ], { duration: 350 });
-    note('No flips left -- click the counter to trade 1 point for a flip');
+  $('flipChip').animate([
+    { transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
+    { transform: 'translateX(6px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(0)' },
+  ], { duration: 350 });
+  note('No flips left — click the counter to trade 1 point for a flip');
 }
 
 /* --- word hints for flipped cards --- */
 
 // For a hand card: every empty spot where placing it completes a word.
 function hintsFor(ch) {
-    const hints = [];
-    S.board.forEach((card, spot) => {
-        if (card) return;
-        S.board[spot] = ch;
-        const words = evaluate(S.board, spot).parts
-            .filter(p => p.type === 'word')
-            .sort((a, b) => b.pts - a.pts);
-        S.board[spot] = null;
-        if (words.length) hints.push({ spot, words });
-    });
-    return hints;
+  const hints = [];
+  S.board.forEach((card, spot) => {
+    if (card) return;
+    S.board[spot] = ch;
+    const words = evaluate(S.board, spot).parts
+      .filter(p => p.type === 'word')
+      .sort((a, b) => b.pts - a.pts);
+    S.board[spot] = null;
+    if (words.length) hints.push({ spot, words });
+  });
+  return hints;
 }
 
 // Lights up hint spots and shows the best word over every flipped hand card.
 function refreshHints() {
-    const lit = new Set();
+  const lit = new Set();
 
-    $('options').querySelectorAll('.hc').forEach(el => {
-        const old = el.querySelector('.hintov');
-        const removeOverlay = () => { if (old) old.remove(); el.classList.remove('hasov'); };
+  $('options').querySelectorAll('.hc').forEach(el => {
+    const old = el.querySelector('.hintov');
+    const removeOverlay = () => { if (old) old.remove(); el.classList.remove('hasov'); };
 
-        if (!el._rom) return removeOverlay();               // only flipped cards give hints
-        const hints = hintsFor(el.dataset.ch);
-        if (!hints.length) return removeOverlay();
+    if (!el._rom) return removeOverlay();               // only flipped cards give hints
+    const hints = hintsFor(el.dataset.ch);
+    if (!hints.length) return removeOverlay();
 
-        hints.forEach(h => lit.add(h.spot));
-        const best = hints.reduce((a, b) => b.words[0].pts > a.words[0].pts ? b : a);
-        const word = best.words[0].w;
-        if (old && old.dataset.w === word) return;           // already showing it
-        if (old) old.remove();
+    hints.forEach(h => lit.add(h.spot));
+    const best = hints.reduce((a, b) => b.words[0].pts > a.words[0].pts ? b : a);
+    const word = best.words[0].w;
+    if (old && old.dataset.w === word) return;           // already showing it
+    if (old) old.remove();
 
-        const overlay = document.createElement('div');
-        overlay.className = 'hintov';
-        overlay.dataset.w = word;
-        overlay.innerHTML = `<b>${word}</b><i>${WORDS[word]}</i>`;
-        el.append(overlay);
-        el.classList.add('hasov');
-        overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
-    });
+    const overlay = document.createElement('div');
+    overlay.className = 'hintov';
+    overlay.dataset.w = word;
+    overlay.innerHTML = `<b>${word}</b><i>${WORDS[word]}</i>`;
+    el.append(overlay);
+    el.classList.add('hasov');
+    overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
+  });
 
-    spots.forEach((spot, i) => spot.classList.toggle('hint', lit.has(i)));
+  spots.forEach((spot, i) => spot.classList.toggle('hint', lit.has(i)));
 }
 
 /* --- flipping --- */
@@ -2755,32 +2755,32 @@ function refreshHints() {
 // Flips a card to its romaji and back after 3 seconds. Revealing costs one flip;
 // flipping back (by hand or by the timer) is free.
 async function flip(el) {
-    if (el._busy || !el.isConnected) return;
-    const toRomaji = !el._rom;
-    if (toRomaji) {
-        if (S.flips <= 0) { noFlipsLeft(); return; }
-        S.flips--;
-        updateFlips();
-    }
-    clearTimeout(el._timer);
-    el._busy = true;
+  if (el._busy || !el.isConnected) return;
+  const toRomaji = !el._rom;
+  if (toRomaji) {
+    if (S.flips <= 0) { noFlipsLeft(); return; }
+    S.flips--;
+    updateFlips();
+  }
+  clearTimeout(el._timer);
+  el._busy = true;
 
-    const ch = el.dataset.ch;
-    const face = el.firstChild;
+  const ch = el.dataset.ch;
+  const face = el.firstChild;
 
-    const half1 = el.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 160, fill: 'forwards' });
-    await half1.finished;
-    face.textContent = toRomaji ? H[ch].rom : ch;
-    face.style.fontSize = toRomaji ? '.5em' : '';
-    el._rom = toRomaji;
-    refreshHints();
+  const half1 = el.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 160, fill: 'forwards' });
+  await half1.finished;
+  face.textContent = toRomaji ? H[ch].rom : ch;
+  face.style.fontSize = toRomaji ? '.5em' : '';
+  el._rom = toRomaji;
+  refreshHints();
 
-    const half2 = el.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: 160 });
-    half1.cancel();
-    await half2.finished;
-    el._busy = false;
+  const half2 = el.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: 160 });
+  half1.cancel();
+  await half2.finished;
+  el._busy = false;
 
-    if (toRomaji) el._timer = setTimeout(() => { if (el._rom) flip(el); }, 3000);
+  if (toRomaji) el._timer = setTimeout(() => { if (el._rom) flip(el); }, 3000);
 }
 
 /* --- dragging --- */
@@ -2789,596 +2789,596 @@ async function flip(el) {
 // Special cards: tap = open the explanation popup.
 // On touch screens a mostly-horizontal gesture scrolls the bar instead of dragging.
 function bindDrag(el, index) {
-    el.addEventListener('pointerdown', e => {
-        const card = S.hands.you[index];
-        const startX = e.clientX, startY = e.clientY;
-        const rect = el.getBoundingClientRect();
-        let ghost = null, dragging = false, target = null, maxMove = 0;
+  el.addEventListener('pointerdown', e => {
+    const card = S.hands.you[index];
+    const startX = e.clientX, startY = e.clientY;
+    const rect = el.getBoundingClientRect();
+    let ghost = null, dragging = false, target = null, maxMove = 0;
 
-        const nearestFreeSpot = (x, y) => {
-            let best = null, bestDist = rect.width * 0.9;
-            spots.forEach((spot, i) => {
-                if (S.board[i]) return;
-                const q = spot.getBoundingClientRect();
-                const d = Math.hypot(x - q.left - q.width / 2, y - q.top - q.height / 2);
-                if (d < bestDist) { bestDist = d; best = i; }
-            });
-            return best;
-        };
+    const nearestFreeSpot = (x, y) => {
+      let best = null, bestDist = rect.width * 0.9;
+      spots.forEach((spot, i) => {
+        if (S.board[i]) return;
+        const q = spot.getBoundingClientRect();
+        const d = Math.hypot(x - q.left - q.width / 2, y - q.top - q.height / 2);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    };
 
-        const stopListening = () => {
-            removeEventListener('pointermove', onMove);
-            removeEventListener('pointerup', onUp);
-            removeEventListener('pointercancel', onCancel);
-        };
-        const cleanUp = () => {
-            spots.forEach(s => s.classList.remove('hover'));
-            if (ghost) ghost.remove();
-            ghost = null;
-            el.style.opacity = '';
-        };
+    const stopListening = () => {
+      removeEventListener('pointermove', onMove);
+      removeEventListener('pointerup', onUp);
+      removeEventListener('pointercancel', onCancel);
+    };
+    const cleanUp = () => {
+      spots.forEach(s => s.classList.remove('hover'));
+      if (ghost) ghost.remove();
+      ghost = null;
+      el.style.opacity = '';
+    };
 
-        const onMove = ev => {
-            const dx = ev.clientX - startX, dy = ev.clientY - startY;
-            maxMove = Math.max(maxMove, Math.hypot(dx, dy));
-            if (isSpecial(card)) return;
+    const onMove = ev => {
+      const dx = ev.clientX - startX, dy = ev.clientY - startY;
+      maxMove = Math.max(maxMove, Math.hypot(dx, dy));
+      if (isSpecial(card)) return;
 
-            if (!dragging && Math.hypot(dx, dy) > 6) {
-                const bar = el.parentElement;
-                const horizontal = Math.abs(dx) > Math.abs(dy);
-                if (ev.pointerType !== 'mouse' && horizontal && bar.scrollWidth > bar.clientWidth + 2) {
-                    stopListening();    // let the bar scroll
-                    return;
-                }
-                if (canPlay()) {
-                    dragging = true;
-                    ghost = mkCard(card, 'ghost hc');
-                    document.body.append(ghost);
-                    el.style.opacity = 0.3;
-                }
-            }
-            if (ghost) {
-                ghost.style.transform = `translate(${ev.clientX - rect.width / 2}px,${ev.clientY - rect.height / 2}px) scale(1.1) rotate(4deg)`;
-                target = nearestFreeSpot(ev.clientX, ev.clientY);
-                spots.forEach((s, i) => s.classList.toggle('hover', i === target));
-            }
-        };
+      if (!dragging && Math.hypot(dx, dy) > 6) {
+        const bar = el.parentElement;
+        const horizontal = Math.abs(dx) > Math.abs(dy);
+        if (ev.pointerType !== 'mouse' && horizontal && bar.scrollWidth > bar.clientWidth + 2) {
+          stopListening();    // let the bar scroll
+          return;
+        }
+        if (canPlay()) {
+          dragging = true;
+          ghost = mkCard(card, 'ghost hc');
+          document.body.append(ghost);
+          el.style.opacity = 0.3;
+        }
+      }
+      if (ghost) {
+        ghost.style.transform = `translate(${ev.clientX - rect.width / 2}px,${ev.clientY - rect.height / 2}px) scale(1.1) rotate(4deg)`;
+        target = nearestFreeSpot(ev.clientX, ev.clientY);
+        spots.forEach((s, i) => s.classList.toggle('hover', i === target));
+      }
+    };
 
-        const onCancel = () => { stopListening(); cleanUp(); };
+    const onCancel = () => { stopListening(); cleanUp(); };
 
-        const onUp = () => {
-            stopListening();
-            spots.forEach(s => s.classList.remove('hover'));
+    const onUp = () => {
+      stopListening();
+      spots.forEach(s => s.classList.remove('hover'));
 
-            if (isSpecial(card)) {
-                if (maxMove < 10) openSpecial(index, el);
-                return;
-            }
-            if (!dragging) {                                   // a tap
-                if (canPlay() && S.sel !== null) play('you', index, S.sel, rectOf(el));
-                else flip(el);
-                return;
-            }
-            const from = rectOf(ghost);                        // a drop
-            cleanUp();
-            if (target !== null && canPlay()) play('you', index, target, from);
-        };
+      if (isSpecial(card)) {
+        if (maxMove < 10) openSpecial(index, el);
+        return;
+      }
+      if (!dragging) {                                   // a tap
+        if (canPlay() && S.sel !== null) play('you', index, S.sel, rectOf(el));
+        else flip(el);
+        return;
+      }
+      const from = rectOf(ghost);                        // a drop
+      cleanUp();
+      if (target !== null && canPlay()) play('you', index, target, from);
+    };
 
-        addEventListener('pointermove', onMove);
-        addEventListener('pointerup', onUp);
-        addEventListener('pointercancel', onCancel);
-    });
+    addEventListener('pointermove', onMove);
+    addEventListener('pointerup', onUp);
+    addEventListener('pointercancel', onCancel);
+  });
 }
 
 
 /* ---------------------------------------------------------------------
-    9. Animations & popups
-    --------------------------------------------------------------------- */
+   9. Animations & popups
+   --------------------------------------------------------------------- */
 
 // Flies a copy of a card from one rectangle to another. Returns the flying element.
 async function fly(card, from, to) {
-    const el = mkCard(card, 'fly');
-    const frame = r => ({
-        left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', fontSize: r.fs + 'px',
-    });
-    Object.assign(el.style, frame(from));
-    document.body.append(el);
-    await el.animate([frame(from), frame(to)], {
-        duration: 600, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards',
-    }).finished;
-    return el;
+  const el = mkCard(card, 'fly');
+  const frame = r => ({
+    left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', fontSize: r.fs + 'px',
+  });
+  Object.assign(el.style, frame(from));
+  document.body.append(el);
+  await el.animate([frame(from), frame(to)], {
+    duration: 600, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards',
+  }).finished;
+  return el;
 }
 
 // Floating "+N" that flies into a score counter and then adds the points.
 async function pts(amount, x, y, who) {
-    const el = document.createElement('div');
-    el.className = 'pts';
-    el.textContent = '+' + amount;
-    el.style.left = x + 'px';
-    el.style.top = y + 'px';
-    document.body.append(el);
+  const el = document.createElement('div');
+  el.className = 'pts';
+  el.textContent = '+' + amount;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.append(el);
 
-    const counter = $('sc-' + who);
-    const t = counter.getBoundingClientRect();
-    const dx = t.left + t.width / 2 - x;
-    const dy = t.top + t.height / 2 - y;
-    await el.animate([
-        { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
-        { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 1, offset: 0.3 },
-        { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.7)`, opacity: 0.9 },
-    ], { duration: 1000, easing: 'ease-in-out' }).finished;
-    el.remove();
+  const counter = $('sc-' + who);
+  const t = counter.getBoundingClientRect();
+  const dx = t.left + t.width / 2 - x;
+  const dy = t.top + t.height / 2 - y;
+  await el.animate([
+    { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
+    { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 1, offset: 0.3 },
+    { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.7)`, opacity: 0.9 },
+  ], { duration: 1000, easing: 'ease-in-out' }).finished;
+  el.remove();
 
-    S.score[who] += amount;
-    counter.textContent = S.score[who];
-    counter.animate([{ transform: 'scale(1.6)', color: '#ffe066' }, { transform: 'scale(1)' }], { duration: 400 });
+  S.score[who] += amount;
+  counter.textContent = S.score[who];
+  counter.animate([{ transform: 'scale(1.6)', color: '#ffe066' }, { transform: 'scale(1)' }], { duration: 400 });
 }
 
 // Screen position of the middle of a group of spots.
 function centroid(spotIndexes) {
-    let x = 0, y = 0;
-    spotIndexes.forEach(i => {
-        const r = spots[i].getBoundingClientRect();
-        x += r.left + r.width / 2;
-        y += r.top + r.height / 2;
-    });
-    return { x: x / spotIndexes.length, y: y / spotIndexes.length };
+  let x = 0, y = 0;
+  spotIndexes.forEach(i => {
+    const r = spots[i].getBoundingClientRect();
+    x += r.left + r.width / 2;
+    y += r.top + r.height / 2;
+  });
+  return { x: x / spotIndexes.length, y: y / spotIndexes.length };
 }
 
 // Temporary popup for column and row matches.
 async function toast(part) {
-    const t = document.createElement('div');
-    t.className = 'toast';
-    const letters = part.chars.map(c => `${c} → ${H[c].rom}`).join(' · ');
-    t.innerHTML = `
-        <div class="cap">${part.type === 'row' ? 'row' : 'column'}</div>
-        <div class="big">${part.col}</div>
-        <div style="font-size:22px;margin-top:6px">${letters}</div>`;
-    document.body.append(t);
-    await t.animate([
-        { opacity: 0, transform: 'translateX(-50%) scale(.7)' },
-        { opacity: 1, transform: 'translateX(-50%) scale(1)' },
-    ], { duration: 300 }).finished;
-    await sleep(2000);
-    await t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).finished;
-    t.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  const letters = part.chars.map(c => `${c} → ${H[c].rom}`).join(' · ');
+  t.innerHTML = `
+    <div class="cap">${part.type === 'row' ? 'row' : 'column'}</div>
+    <div class="big">${part.col}</div>
+    <div style="font-size:22px;margin-top:6px">${letters}</div>`;
+  document.body.append(t);
+  await t.animate([
+    { opacity: 0, transform: 'translateX(-50%) scale(.7)' },
+    { opacity: 1, transform: 'translateX(-50%) scale(1)' },
+  ], { duration: 300 }).finished;
+  await sleep(2000);
+  await t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).finished;
+  t.remove();
 }
 
 // Popup for words; stays until the player clicks "Got it".
 const wordPopup = (words, who) => new Promise(resolve => {
-    const title = `${who === 'you' ? 'You' : 'The bot'} formed ${words.length > 1 ? 'words' : 'a word'}!`;
-    const rows = words.map(p => `
-        <div class="w"><b>${p.w}</b><i>${romaji(p.w)}</i><span>${WORDS[p.w]} · +${p.pts}</span></div>`).join('');
-    const m = modal(`<h2>${title}</h2>${rows}<button>Got it</button>`);
-    m.querySelector('button').onclick = () => { m.remove(); resolve(); };
+  const title = `${who === 'you' ? 'You' : 'The bot'} formed ${words.length > 1 ? 'words' : 'a word'}!`;
+  const rows = words.map(p => `
+    <div class="w"><b>${p.w}</b><i>${romaji(p.w)}</i><span>${WORDS[p.w]} · +${p.pts}</span></div>`).join('');
+  const m = modal(`<h2>${title}</h2>${rows}<button>Got it</button>`);
+  m.querySelector('button').onclick = () => { m.remove(); resolve(); };
 });
 
 const bgUrl = () => `url(https://picsum.photos/seed/${Math.random().toString(36).slice(2)}/800/600)`;
 
 // Cross-fades to a new random background photo.
 function changeBackground() {
-    if (!$('bgT').checked) return;
-    const url = bgUrl();
-    const img = new Image();
-    img.onload = () => {
-        const layer = document.createElement('div');
-        layer.className = 'bgfade';
-        layer.style.backgroundImage = url;
-        $('bg').prepend(layer);
-        layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, easing: 'ease-in-out' })
-            .finished.then(() => { $('bg').style.backgroundImage = url; layer.remove(); });
-    };
-    img.src = url.slice(5, -1);
+  if (!$('bgT').checked) return;
+  const url = bgUrl();
+  const img = new Image();
+  img.onload = () => {
+    const layer = document.createElement('div');
+    layer.className = 'bgfade';
+    layer.style.backgroundImage = url;
+    $('bg').prepend(layer);
+    layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, easing: 'ease-in-out' })
+      .finished.then(() => { $('bg').style.backgroundImage = url; layer.remove(); });
+  };
+  img.src = url.slice(5, -1);
 }
 
 
 /* ---------------------------------------------------------------------
-    10. Turn flow, special effects, bot
-    --------------------------------------------------------------------- */
+   10. Turn flow, special effects, bot
+   --------------------------------------------------------------------- */
 
 function updateStatus() {
-    const el = $('turn');
-    el.textContent = S.over ? 'Game over' : S.turn === 'you' ? 'Your turn' : 'Bot is thinking...';
-    el.classList.toggle('bot', S.turn === 'bot' && !S.over);
+  const el = $('turn');
+  el.textContent = S.over ? 'Game over' : S.turn === 'you' ? 'Your turn' : 'Bot is thinking…';
+  el.classList.toggle('bot', S.turn === 'bot' && !S.over);
 }
 
 // Awards points for a placement: cards in a scoring match change to the scorer's side.
 async function resolve(who, result) {
-    if (!result.parts.length) return;
-    changeBackground();
+  if (!result.parts.length) return;
+  changeBackground();
 
-    const cards = new Set();
-    result.parts.forEach(part => part.nodes.forEach(i => {
-        cards.add(spots[i].firstChild);
-        S.own[i] = who;
-        S.lit[i] = true;
-        paintSpot(i);
-    }));
-    cards.forEach(c => c.classList.add('glow'));
+  const cards = new Set();
+  result.parts.forEach(part => part.nodes.forEach(i => {
+    cards.add(spots[i].firstChild);
+    S.own[i] = who;
+    S.lit[i] = true;
+    paintSpot(i);
+  }));
+  cards.forEach(c => c.classList.add('glow'));
 
-    await guard(Promise.all(result.parts.map((part, k) =>
-        sleep(k * 250).then(() => {
-            const c = centroid(part.nodes);
-            return pts(part.pts, c.x, c.y, who);
-        }))));
-    cards.forEach(c => c.classList.remove('glow'));
+  await guard(Promise.all(result.parts.map((part, k) =>
+    sleep(k * 250).then(() => {
+      const c = centroid(part.nodes);
+      return pts(part.pts, c.x, c.y, who);
+    }))));
+  cards.forEach(c => c.classList.remove('glow'));
 
-    for (const part of result.parts) {
-        if (part.type === 'col' || part.type === 'row') await guard(toast(part));
-    }
-    const words = result.parts.filter(p => p.type === 'word');
-    if (words.length) await guard(wordPopup(words, who));
+  for (const part of result.parts) {
+    if (part.type === 'col' || part.type === 'row') await guard(toast(part));
+  }
+  const words = result.parts.filter(p => p.type === 'word');
+  if (words.length) await guard(wordPopup(words, who));
 }
 
 // Ends a turn: game over if the board is full, otherwise hands over to the other side.
 async function afterTurn(who) {
-    S.turn = who === 'you' ? 'bot' : 'you';
-    if (S.board.every(Boolean)) return await finishGame();
-    if (S.dirty) syncHands(true);
-    S.busy = S.turn === 'bot';
-    updateStatus();
-    if (S.turn === 'bot') botTurn();
+  S.turn = who === 'you' ? 'bot' : 'you';
+  if (S.board.every(Boolean)) return await finishGame();
+  if (S.dirty) syncHands(true);
+  S.busy = S.turn === 'bot';
+  updateStatus();
+  if (S.turn === 'bot') botTurn();
 }
 
 // Plays a hiragana card from a hand onto a spot.
 async function play(who, handIndex, spot, from) {
-    try {
-        S.busy = true;
-        S.sel = null;
-        markSelected();
+  try {
+    S.busy = true;
+    S.sel = null;
+    markSelected();
 
-        const card = S.hands[who].splice(handIndex, 1)[0];
-        S.hands[who].push(draw(S.hands[who]));
-        who === 'you' ? renderHand(6) : renderBot();
+    const card = S.hands[who].splice(handIndex, 1)[0];
+    S.hands[who].push(draw(S.hands[who]));
+    who === 'you' ? renderHand(6) : renderBot();
 
-        const flying = await guard(fly(card, from, rectOf(spots[spot], 40 * U)));
-        S.board[spot] = card;
-        S.own[spot] = who;
-        S.lit[spot] = false;
-        const el = mkCard(card);
-        spots[spot].classList.add('full');
-        spots[spot].append(el);
-        paintSpot(spot);
-        flying.remove();
-        refreshHints();
-        el.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 250 });
+    const flying = await guard(fly(card, from, rectOf(spots[spot], 40 * U)));
+    S.board[spot] = card;
+    S.own[spot] = who;
+    S.lit[spot] = false;
+    const el = mkCard(card);
+    spots[spot].classList.add('full');
+    spots[spot].append(el);
+    paintSpot(spot);
+    flying.remove();
+    refreshHints();
+    el.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 250 });
 
-        await resolve(who, evaluate(S.board, spot));
-        await afterTurn(who);
-    } catch (e) { if (e !== 0) throw e; }
+    await resolve(who, evaluate(S.board, spot));
+    await afterTurn(who);
+  } catch (e) { if (e !== 0) throw e; }
 }
 
 /* --- special card effects --- */
 
 // The card spins to the middle of the screen, stops, then falls into the board.
 async function specialFlight(type, from) {
-    const el = mkSpecial(type, 'fly');
-    const frame = (left, top, w, h, fs) => ({
-        left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px', fontSize: fs + 'px',
-    });
-    Object.assign(el.style, frame(from.left, from.top, from.width, from.height, from.fs));
-    document.body.append(el);
+  const el = mkSpecial(type, 'fly');
+  const frame = (left, top, w, h, fs) => ({
+    left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px', fontSize: fs + 'px',
+  });
+  Object.assign(el.style, frame(from.left, from.top, from.width, from.height, from.fs));
+  document.body.append(el);
 
-    const w = from.width * 1.9, h = from.height * 1.9;
-    const cx = innerWidth / 2 - w / 2, cy = innerHeight / 2 - h / 2;
+  const w = from.width * 1.9, h = from.height * 1.9;
+  const cx = innerWidth / 2 - w / 2, cy = innerHeight / 2 - h / 2;
 
-    // spin to the centre
-    let anim = el.animate([
-        { ...frame(from.left, from.top, from.width, from.height, from.fs), transform: 'rotate(0deg)' },
-        { ...frame(cx, cy, w, h, from.fs * 1.9), transform: 'rotate(1080deg)' },
-    ], { duration: 1100, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
-    await anim.finished;
-    Object.assign(el.style, frame(cx, cy, w, h, from.fs * 1.9));
-    anim.cancel();
-    await sleep(450);
+  // spin to the centre
+  let anim = el.animate([
+    { ...frame(from.left, from.top, from.width, from.height, from.fs), transform: 'rotate(0deg)' },
+    { ...frame(cx, cy, w, h, from.fs * 1.9), transform: 'rotate(1080deg)' },
+  ], { duration: 1100, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+  await anim.finished;
+  Object.assign(el.style, frame(cx, cy, w, h, from.fs * 1.9));
+  anim.cancel();
+  await sleep(450);
 
-    // fall into the board and fade away
-    const board = $('stage').getBoundingClientRect();
-    const bx = board.left + board.width / 2, by = board.top + board.height / 2;
-    anim = el.animate([
-        { ...frame(cx, cy, w, h, from.fs * 1.9), transform: 'rotate(0deg)', opacity: 1 },
-        { ...frame(bx - w * 0.2, by - h * 0.2, w * 0.4, h * 0.4, from.fs * 0.76), transform: 'rotate(25deg)', opacity: 0 },
-    ], { duration: 750, easing: 'ease-in', fill: 'forwards' });
-    await anim.finished;
-    el.remove();
+  // fall into the board and fade away
+  const board = $('stage').getBoundingClientRect();
+  const bx = board.left + board.width / 2, by = board.top + board.height / 2;
+  anim = el.animate([
+    { ...frame(cx, cy, w, h, from.fs * 1.9), transform: 'rotate(0deg)', opacity: 1 },
+    { ...frame(bx - w * 0.2, by - h * 0.2, w * 0.4, h * 0.4, from.fs * 0.76), transform: 'rotate(25deg)', opacity: 0 },
+  ], { duration: 750, easing: 'ease-in', fill: 'forwards' });
+  await anim.finished;
+  el.remove();
 }
 
 // Shuffle: every card swirls to a new taken spot (owner and colour travel with it).
 async function shuffleEffect() {
-    const spotsWithCards = takenSpots();
-    let shuffled = spotsWithCards;
-    for (let t = 0; t < 12; t++) {
-        shuffled = [...spotsWithCards].sort(() => Math.random() - 0.5);
-        if (shuffled.some((s, k) => s !== spotsWithCards[k])) break;   // avoid "nothing moved"
-    }
+  const spotsWithCards = takenSpots();
+  let shuffled = spotsWithCards;
+  for (let t = 0; t < 12; t++) {
+    shuffled = [...spotsWithCards].sort(() => Math.random() - 0.5);
+    if (shuffled.some((s, k) => s !== spotsWithCards[k])) break;   // avoid "nothing moved"
+  }
 
-    const els = spotsWithCards.map(i => spots[i].firstChild);
-    const startRects = spotsWithCards.map(i => spots[i].getBoundingClientRect());
+  const els = spotsWithCards.map(i => spots[i].firstChild);
+  const startRects = spotsWithCards.map(i => spots[i].getBoundingClientRect());
 
-    await guard(Promise.all(els.map((el, k) => {
-        const from = startRects[k];
-        const to = spots[shuffled[k]].getBoundingClientRect();
-        const dx = to.left - from.left, dy = to.top - from.top;
-        el.style.position = 'relative';
-        el.style.zIndex = 30;
-        return el.animate([
-            { transform: 'none' },
-            { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 50}px) rotate(200deg) scale(1.2)`, offset: 0.5 },
-            { transform: `translate(${dx}px,${dy}px) rotate(360deg)` },
-        ], { duration: 1300, easing: 'ease-in-out', fill: 'forwards' }).finished;
-    })));
+  await guard(Promise.all(els.map((el, k) => {
+    const from = startRects[k];
+    const to = spots[shuffled[k]].getBoundingClientRect();
+    const dx = to.left - from.left, dy = to.top - from.top;
+    el.style.position = 'relative';
+    el.style.zIndex = 30;
+    return el.animate([
+      { transform: 'none' },
+      { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 50}px) rotate(200deg) scale(1.2)`, offset: 0.5 },
+      { transform: `translate(${dx}px,${dy}px) rotate(360deg)` },
+    ], { duration: 1300, easing: 'ease-in-out', fill: 'forwards' }).finished;
+  })));
 
-    // move the data, then the elements
-    const oldBoard = [...S.board], oldOwn = [...S.own], oldLit = [...S.lit];
-    spotsWithCards.forEach((from, k) => {
-        const to = shuffled[k];
-        S.board[to] = oldBoard[from];
-        S.own[to] = oldOwn[from];
-        S.lit[to] = oldLit[from];
-    });
-    els.forEach(el => {
-        el.getAnimations().forEach(a => a.cancel());
-        el.style.position = el.style.zIndex = '';
-        el.remove();
-    });
-    els.forEach((el, k) => spots[shuffled[k]].append(el));
+  // move the data, then the elements
+  const oldBoard = [...S.board], oldOwn = [...S.own], oldLit = [...S.lit];
+  spotsWithCards.forEach((from, k) => {
+    const to = shuffled[k];
+    S.board[to] = oldBoard[from];
+    S.own[to] = oldOwn[from];
+    S.lit[to] = oldLit[from];
+  });
+  els.forEach(el => {
+    el.getAnimations().forEach(a => a.cancel());
+    el.style.position = el.style.zIndex = '';
+    el.remove();
+  });
+  els.forEach((el, k) => spots[shuffled[k]].append(el));
 }
 
 // Purge cards: the affected cards pulse, shrink away and free their spots.
 async function purgeEffect(spotIndexes) {
-    const els = spotIndexes.map(i => spots[i].firstChild);
-    els.forEach(el => el.classList.add('glow'));
-    await guard(sleep(600));
-    await guard(Promise.all(els.map(el => el.animate([
-        { transform: 'scale(1) rotate(0deg)', opacity: 1 },
-        { transform: 'scale(1.25) rotate(-8deg)', opacity: 1, offset: 0.3 },
-        { transform: 'scale(0) rotate(140deg)', opacity: 0 },
-    ], { duration: 850, easing: 'ease-in', fill: 'forwards' }).finished)));
+  const els = spotIndexes.map(i => spots[i].firstChild);
+  els.forEach(el => el.classList.add('glow'));
+  await guard(sleep(600));
+  await guard(Promise.all(els.map(el => el.animate([
+    { transform: 'scale(1) rotate(0deg)', opacity: 1 },
+    { transform: 'scale(1.25) rotate(-8deg)', opacity: 1, offset: 0.3 },
+    { transform: 'scale(0) rotate(140deg)', opacity: 0 },
+  ], { duration: 850, easing: 'ease-in', fill: 'forwards' }).finished)));
 
-    spotIndexes.forEach((i, k) => {
-        els[k].remove();
-        spots[i].classList.remove('full');
-        S.board[i] = null;
-        S.own[i] = null;
-        S.lit[i] = false;
-    });
+  spotIndexes.forEach((i, k) => {
+    els[k].remove();
+    spots[i].classList.remove('full');
+    S.board[i] = null;
+    S.own[i] = null;
+    S.lit[i] = false;
+  });
 }
 
 // Plays a special card for either side (using up the turn).
 async function playSpecial(who, handIndex, from) {
-    try {
-        S.busy = true;
-        S.sel = null;
-        markSelected();
+  try {
+    S.busy = true;
+    S.sel = null;
+    markSelected();
 
-        const type = specialType(S.hands[who].splice(handIndex, 1)[0]);
-        S.hands[who].push(draw(S.hands[who]));
-        who === 'you' ? renderHand(6) : renderBot();
+    const type = specialType(S.hands[who].splice(handIndex, 1)[0]);
+    S.hands[who].push(draw(S.hands[who]));
+    who === 'you' ? renderHand(6) : renderBot();
 
-        await guard(specialFlight(type, from));
-        await guard(type === 'shuffle' ? shuffleEffect() : purgeEffect(specialTargets(type)));
-        refreshHints();
-        await afterTurn(who);
-    } catch (e) { if (e !== 0) throw e; }
+    await guard(specialFlight(type, from));
+    await guard(type === 'shuffle' ? shuffleEffect() : purgeEffect(specialTargets(type)));
+    refreshHints();
+    await afterTurn(who);
+  } catch (e) { if (e !== 0) throw e; }
 }
 
 // Player clicked a special card: explain it, then let the player play or close it.
 function openSpecial(handIndex, el) {
-    const type = specialType(S.hands.you[handIndex]);
-    const info = SPECIALS[type];
+  const type = specialType(S.hands.you[handIndex]);
+  const info = SPECIALS[type];
 
-    el.animate([
-        { transform: 'scale(1)' }, { transform: 'scale(.88) rotate(-7deg)' },
-        { transform: 'scale(1.15) rotate(6deg)' }, { transform: 'scale(1)' },
-    ], { duration: 380 });
+  el.animate([
+    { transform: 'scale(1)' }, { transform: 'scale(.88) rotate(-7deg)' },
+    { transform: 'scale(1.15) rotate(6deg)' }, { transform: 'scale(1)' },
+  ], { duration: 380 });
 
-    setTimeout(() => {
-        const m = modal(`
-            <div class="spprev"></div>
-            <h2>${info.title}</h2>
-            <p>${info.desc}</p>
-            <div class="btns"><button class="go">Play</button><button class="no">Close</button></div>`, 'wide closable');
-        m.querySelector('.spprev').append(mkSpecial(type, 'big'));
-        m.querySelector('.no').onclick = () => m.remove();
-        m.querySelector('.go').onclick = () => {
-            m.remove();
-            if (!canPlay()) { note(S.over ? 'The match is over' : 'Wait for your turn'); return; }
-            if (!el.isConnected) return;
-            if (!specialUsable(type)) { note(info.none); return; }
-            const index = [...$('options').querySelectorAll('.card')].indexOf(el);
-            if (index >= 0) playSpecial('you', index, rectOf(el));
-        };
-    }, 400);
+  setTimeout(() => {
+    const m = modal(`
+      <div class="spprev"></div>
+      <h2>${info.title}</h2>
+      <p>${info.desc}</p>
+      <div class="btns"><button class="go">Play</button><button class="no">Close</button></div>`, 'wide closable');
+    m.querySelector('.spprev').append(mkSpecial(type, 'big'));
+    m.querySelector('.no').onclick = () => m.remove();
+    m.querySelector('.go').onclick = () => {
+      m.remove();
+      if (!canPlay()) { note(S.over ? 'The match is over' : 'Wait for your turn'); return; }
+      if (!el.isConnected) return;
+      if (!specialUsable(type)) { note(info.none); return; }
+      const index = [...$('options').querySelectorAll('.card')].indexOf(el);
+      if (index >= 0) playSpecial('you', index, rectOf(el));
+    };
+  }, 400);
 }
 
 /* --- the bot ---
-    Rules, in order:
-    1. With probability `rc` (the difficulty setting) it plays a random card on a random spot.
-    2. Otherwise it plays the placement that scores the most points.
-    3. Only if no placement scores, it plays a special card -- and the randomness applies
-        once more here (at BOT_SPECIAL_RANDOMNESS strength), so it sometimes holds back. */
+   Rules, in order:
+   1. With probability `rc` (the difficulty setting) it plays a random card on a random spot.
+   2. Otherwise it plays the placement that scores the most points.
+   3. Only if no placement scores, it plays a special card — and the randomness applies
+      once more here (at BOT_SPECIAL_RANDOMNESS strength), so it sometimes holds back. */
 
 // Best special card for the bot (index in its hand), or null.
 function chooseBotSpecial() {
-    let bestIndex = null, bestValue = -Infinity;
-    S.hands.bot.forEach((card, i) => {
-        if (!isSpecial(card)) return;
-        const type = specialType(card);
-        if (!specialUsable(type)) return;
+  let bestIndex = null, bestValue = -Infinity;
+  S.hands.bot.forEach((card, i) => {
+    if (!isSpecial(card)) return;
+    const type = specialType(card);
+    if (!specialUsable(type)) return;
 
-        let value;
-        if (type === 'shuffle') {
-            value = 0.5 + Math.random() * 0.1;     // harmless, can create new chances
-        } else {
-            // purges: how many of the player's cards go, minus how many of its own
-            const targets = specialTargets(type);
-            value = targets.filter(s => S.own[s] === 'you').length - targets.filter(s => S.own[s] === 'bot').length;
-            if (value < 0) return;                  // never hurt itself
-        }
-        if (value > bestValue) { bestValue = value; bestIndex = i; }
-    });
-    return bestIndex;
+    let value;
+    if (type === 'shuffle') {
+      value = 0.5 + Math.random() * 0.1;     // harmless, can create new chances
+    } else {
+      // purges: how many of the player's cards go, minus how many of its own
+      const targets = specialTargets(type);
+      value = targets.filter(s => S.own[s] === 'you').length - targets.filter(s => S.own[s] === 'bot').length;
+      if (value < 0) return;                  // never hurt itself
+    }
+    if (value > bestValue) { bestValue = value; bestIndex = i; }
+  });
+  return bestIndex;
 }
 
 async function botTurn() {
-    try {
-        S.busy = true;
-        updateStatus();
-        await guard(sleep(900));
+  try {
+    S.busy = true;
+    updateStatus();
+    await guard(sleep(900));
 
-        const hand = S.hands.bot;
-        const freeSpots = S.board.map((c, i) => c ? -1 : i).filter(i => i >= 0);
-        const normalCards = hand.map((c, i) => isSpecial(c) ? -1 : i).filter(i => i >= 0);
+    const hand = S.hands.bot;
+    const freeSpots = S.board.map((c, i) => c ? -1 : i).filter(i => i >= 0);
+    const normalCards = hand.map((c, i) => isSpecial(c) ? -1 : i).filter(i => i >= 0);
 
-        let handIndex = -1, spot = -1, useSpecial = false;
+    let handIndex = -1, spot = -1, useSpecial = false;
 
-        if (Math.random() >= S.rc) {
-            // find the best-scoring placement
-            let best = -1, candidates = [];
-            normalCards.forEach(i => freeSpots.forEach(s => {
-                S.board[s] = hand[i];
-                const total = evaluate(S.board, s).total;
-                S.board[s] = null;
-                if (total > best) { best = total; candidates = []; }
-                if (total === best) candidates.push([i, s]);
-            }));
+    if (Math.random() >= S.rc) {
+      // find the best-scoring placement
+      let best = -1, candidates = [];
+      normalCards.forEach(i => freeSpots.forEach(s => {
+        S.board[s] = hand[i];
+        const total = evaluate(S.board, s).total;
+        S.board[s] = null;
+        if (total > best) { best = total; candidates = []; }
+        if (total === best) candidates.push([i, s]);
+      }));
 
-            if (best > 0) {
-                [handIndex, spot] = rnd(candidates);
-            } else if (Math.random() >= S.rc * BOT_SPECIAL_RANDOMNESS) {
-                const special = chooseBotSpecial();
-                if (special !== null) { handIndex = special; useSpecial = true; }
-            }
-        }
-        if (handIndex < 0) {                       // random play (or nothing better available)
-            handIndex = rnd(normalCards);
-            spot = rnd(freeSpots);
-        }
+      if (best > 0) {
+        [handIndex, spot] = rnd(candidates);
+      } else if (Math.random() >= S.rc * BOT_SPECIAL_RANDOMNESS) {
+        const special = chooseBotSpecial();
+        if (special !== null) { handIndex = special; useSpecial = true; }
+      }
+    }
+    if (handIndex < 0) {                       // random play (or nothing better available)
+      handIndex = rnd(normalCards);
+      spot = rnd(freeSpots);
+    }
 
-        // show the choice: scroll the card into view, lift it, highlight the target spot
-        const bar = $('botbar');
-        const el = botEls[handIndex];
-        if (bar.scrollWidth > bar.clientWidth + 2) {
-            bar.scrollTo({ left: el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
-            await guard(sleep(750));
-        }
-        if (!useSpecial) spots[spot].classList.add('botsel');
-        el.classList.add('lift');
-        await guard(sleep(900));
-        if (!useSpecial) spots[spot].classList.remove('botsel');
+    // show the choice: scroll the card into view, lift it, highlight the target spot
+    const bar = $('botbar');
+    const el = botEls[handIndex];
+    if (bar.scrollWidth > bar.clientWidth + 2) {
+      bar.scrollTo({ left: el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+      await guard(sleep(750));
+    }
+    if (!useSpecial) spots[spot].classList.add('botsel');
+    el.classList.add('lift');
+    await guard(sleep(900));
+    if (!useSpecial) spots[spot].classList.remove('botsel');
 
-        if (useSpecial) playSpecial('bot', handIndex, rectOf(botEls[handIndex]));
-        else play('bot', handIndex, spot, rectOf(botEls[handIndex]));
-    } catch (e) { if (e !== 0) throw e; }
+    if (useSpecial) playSpecial('bot', handIndex, rectOf(botEls[handIndex]));
+    else play('bot', handIndex, spot, rectOf(botEls[handIndex]));
+  } catch (e) { if (e !== 0) throw e; }
 }
 
 /* --- end of the match: 1 point for every card each side owns --- */
 
 async function finishGame() {
-    S.over = true;
-    S.busy = true;
-    updateStatus();
-    note('Final tally: 1 point for every card you own');
-    await guard(sleep(1000));
+  S.over = true;
+  S.busy = true;
+  updateStatus();
+  note('Final tally: 1 point for every card you own');
+  await guard(sleep(1000));
 
-    const jobs = [];
-    let k = 0;
-    S.board.forEach((card, i) => {
-        if (!card) return;
-        const r = spots[i].getBoundingClientRect();
-        const owner = S.own[i];
-        jobs.push(sleep(k++ * 110).then(() => {
-            spots[i].firstChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 400 });
-            return pts(1, r.left + r.width / 2, r.top + r.height / 2, owner);
-        }));
-    });
-    await guard(Promise.all(jobs));
-    await guard(sleep(700));
-    showResult();
+  const jobs = [];
+  let k = 0;
+  S.board.forEach((card, i) => {
+    if (!card) return;
+    const r = spots[i].getBoundingClientRect();
+    const owner = S.own[i];
+    jobs.push(sleep(k++ * 110).then(() => {
+      spots[i].firstChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 400 });
+      return pts(1, r.left + r.width / 2, r.top + r.height / 2, owner);
+    }));
+  });
+  await guard(Promise.all(jobs));
+  await guard(sleep(700));
+  showResult();
 }
 
 function showResult() {
-    const you = S.score.you, bot = S.score.bot;
-    const title = you > bot ? '🎉 You win!' : you < bot ? '🤖 The bot wins' : '🤝 Draw';
-    const m = modal(`
-        <h1>${title}</h1>
-        <div style="font-size:22px">You ${you} -- Bot ${bot}</div>
-        <button>${you >= bot ? 'Play again' : 'Try again'}</button>`);
-    m.querySelector('button').onclick = () => { m.remove(); newGame(); };
+  const you = S.score.you, bot = S.score.bot;
+  const title = you > bot ? '🎉 You win!' : you < bot ? '🤖 The bot wins' : '🤝 Draw';
+  const m = modal(`
+    <h1>${title}</h1>
+    <div style="font-size:22px">You ${you} — Bot ${bot}</div>
+    <button>${you >= bot ? 'Play again' : 'Try again'}</button>`);
+  m.querySelector('button').onclick = () => { m.remove(); newGame(); };
 }
 
 function newGame() {
-    S.gid++;
-    document.querySelectorAll('.fly,.pts,.toast,.ghost,.note,.modal:not(#setP)').forEach(e => e.remove());
-    applyPool();
-    Object.assign(S, {
-        board: Array(S.n).fill(null),
-        own: Array(S.n).fill(null),
-        lit: Array(S.n).fill(false),
-        score: { you: 0, bot: 0 },
-        turn: 'you', busy: false, over: false, sel: null, dirty: false,
-        flips: MAX_FLIPS,
-    });
-    S.hands = { you: newHand(), bot: newHand() };
-    $('sc-you').textContent = $('sc-bot').textContent = 0;
-    updateFlips();
-    buildBoard();
-    renderHand(-1);
-    renderBot();
-    updateStatus();
+  S.gid++;
+  document.querySelectorAll('.fly,.pts,.toast,.ghost,.note,.modal:not(#setP)').forEach(e => e.remove());
+  applyPool();
+  Object.assign(S, {
+    board: Array(S.n).fill(null),
+    own: Array(S.n).fill(null),
+    lit: Array(S.n).fill(false),
+    score: { you: 0, bot: 0 },
+    turn: 'you', busy: false, over: false, sel: null, dirty: false,
+    flips: MAX_FLIPS,
+  });
+  S.hands = { you: newHand(), bot: newHand() };
+  $('sc-you').textContent = $('sc-bot').textContent = 0;
+  updateFlips();
+  buildBoard();
+  renderHand(-1);
+  renderBot();
+  updateStatus();
 }
 
 
 /* ---------------------------------------------------------------------
-    11. Settings, dictionary, help
-    --------------------------------------------------------------------- */
+   11. Settings, dictionary, help
+   --------------------------------------------------------------------- */
 
 const openSettings = () => $('setP').classList.remove('hidden');
 const closeSettings = () => $('setP').classList.add('hidden');
 
 function saveSettings() {
-    try {
-        localStorage.setItem('jpcg', JSON.stringify({
-            sp: [...ENABLED_SPECIALS],
-            en: [...ENABLED],
-            diff: +$('diff').value,
-            nn: +$('nn').value,
-            bg: $('bgT').checked,
-        }));
-    } catch (e) { /* storage unavailable: settings just won't persist */ }
+  try {
+    localStorage.setItem('jpcg', JSON.stringify({
+      sp: [...ENABLED_SPECIALS],
+      en: [...ENABLED],
+      diff: +$('diff').value,
+      nn: +$('nn').value,
+      bg: $('bgT').checked,
+    }));
+  } catch (e) { /* storage unavailable: settings just won't persist */ }
 }
 
 function loadSettings() {
-    try {
-        const d = JSON.parse(localStorage.getItem('jpcg') || '{}');
-        if (Array.isArray(d.sp)) ENABLED_SPECIALS = new Set(d.sp.filter(k => SPECIALS[k]));
-        if (Array.isArray(d.en)) {
-            const chars = new Set(d.en.filter(c => H[c]));
-            if (chars.size >= 5) ENABLED = chars;
-        }
-        if (d.diff >= 1 && d.diff <= 10) $('diff').value = d.diff;
-        if ([12, 16, 20].includes(d.nn)) { $('nn').value = d.nn; S.n = d.nn; }
-        if (d.bg === false) $('bgT').checked = false;
-    } catch (e) { /* ignore corrupt data */ }
+  try {
+    const d = JSON.parse(localStorage.getItem('jpcg') || '{}');
+    if (Array.isArray(d.sp)) ENABLED_SPECIALS = new Set(d.sp.filter(k => SPECIALS[k]));
+    if (Array.isArray(d.en)) {
+      const chars = new Set(d.en.filter(c => H[c]));
+      if (chars.size >= 5) ENABLED = chars;
+    }
+    if (d.diff >= 1 && d.diff <= 10) $('diff').value = d.diff;
+    if ([12, 16, 20].includes(d.nn)) { $('nn').value = d.nn; S.n = d.nn; }
+    if (d.bg === false) $('bgT').checked = false;
+  } catch (e) { /* ignore corrupt data */ }
 }
 
 $('setBtn').onclick = openSettings;
 $('close').onclick = closeSettings;
 $('setP').onclick = e => { if (e.target.id === 'setP') closeSettings(); };
 addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    closeSettings();
-    document.querySelectorAll('.modal.closable').forEach(m => m.remove());
+  if (e.key !== 'Escape') return;
+  closeSettings();
+  document.querySelectorAll('.modal.closable').forEach(m => m.remove());
 });
 
 $('diff').oninput = e => {
-    $('dv').textContent = e.target.value;
-    S.rc = (10 - e.target.value) / 9 * 0.85;     // difficulty 10 = never random, 1 = often random
-    saveSettings();
+  $('dv').textContent = e.target.value;
+  S.rc = (10 - e.target.value) / 9 * 0.85;     // difficulty 10 = never random, 1 = often random
+  saveSettings();
 };
 $('bgT').onchange = e => {
-    $('bg').style.backgroundImage = e.target.checked ? bgUrl() : 'none';
-    saveSettings();
+  $('bg').style.backgroundImage = e.target.checked ? bgUrl() : 'none';
+  saveSettings();
 };
 $('nn').onchange = saveSettings;
 $('apply').onclick = () => { S.n = +$('nn').value; saveSettings(); closeSettings(); newGame(); };
@@ -3386,20 +3386,20 @@ $('apply').onclick = () => { S.n = +$('nn').value; saveSettings(); closeSettings
 /* --- special card toggles --- */
 
 function buildSpecialToggles() {
-    const grid = $('spgrid');
-    grid.innerHTML = '';
-    Object.entries(SPECIALS).forEach(([type, info]) => {
-        const label = document.createElement('label');
-        label.innerHTML = `<span><b>${info.title}</b><small>${info.desc}</small></span><input type="checkbox">`;
-        const box = label.querySelector('input');
-        box.checked = ENABLED_SPECIALS.has(type);
-        box.onchange = () => {
-            if (box.checked) ENABLED_SPECIALS.add(type); else ENABLED_SPECIALS.delete(type);
-            saveSettings();
-            syncHands();
-        };
-        grid.append(label);
-    });
+  const grid = $('spgrid');
+  grid.innerHTML = '';
+  Object.entries(SPECIALS).forEach(([type, info]) => {
+    const label = document.createElement('label');
+    label.innerHTML = `<span><b>${info.title}</b><small>${info.desc}</small></span><input type="checkbox">`;
+    const box = label.querySelector('input');
+    box.checked = ENABLED_SPECIALS.has(type);
+    box.onchange = () => {
+      if (box.checked) ENABLED_SPECIALS.add(type); else ENABLED_SPECIALS.delete(type);
+      saveSettings();
+      syncHands();
+    };
+    grid.append(label);
+  });
 }
 
 /* --- hiragana selection --- */
@@ -3407,135 +3407,135 @@ function buildSpecialToggles() {
 const MIN_ENABLED = 5;
 
 function paintKanaGrid() {
-    document.querySelectorAll('.kc').forEach(k => k.classList.toggle('off', !ENABLED.has(k.dataset.c)));
-    $('enCount').textContent = `${ENABLED.size} / ${CH.length} selected`;
+  document.querySelectorAll('.kc').forEach(k => k.classList.toggle('off', !ENABLED.has(k.dataset.c)));
+  $('enCount').textContent = `${ENABLED.size} / ${CH.length} selected`;
 }
 
 // Enables or disables characters. Disabled ones vanish from hands, hints and the dictionary.
 function setEnabled(chars, on) {
-    const next = new Set(ENABLED);
-    chars.forEach(c => on ? next.add(c) : next.delete(c));
+  const next = new Set(ENABLED);
+  chars.forEach(c => on ? next.add(c) : next.delete(c));
 
-    if (next.size < MIN_ENABLED) {
-        const label = $('enCount');
-        label.textContent = `Keep at least ${MIN_ENABLED} selected`;
-        label.animate([
-            { transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
-            { transform: 'translateX(6px)' }, { transform: 'translateX(0)' },
-        ], { duration: 300 });
-        setTimeout(paintKanaGrid, 1500);
-        return;
-    }
-    ENABLED = next;
-    applyPool();
-    paintKanaGrid();
-    saveSettings();
-    syncHands();
-    refreshHints();
+  if (next.size < MIN_ENABLED) {
+    const label = $('enCount');
+    label.textContent = `Keep at least ${MIN_ENABLED} selected`;
+    label.animate([
+      { transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
+      { transform: 'translateX(6px)' }, { transform: 'translateX(0)' },
+    ], { duration: 300 });
+    setTimeout(paintKanaGrid, 1500);
+    return;
+  }
+  ENABLED = next;
+  applyPool();
+  paintKanaGrid();
+  saveSettings();
+  syncHands();
+  refreshHints();
 }
 
 function buildKanaGrid() {
-    const grid = $('kgrid');
-    grid.innerHTML = '';
-    const groups = [
-        ['Basic', COLUMNS.filter(c => !VOICED_COLUMNS.includes(c[0]))],
-        ['Voiced ゛ and ゜', COLUMNS.filter(c => VOICED_COLUMNS.includes(c[0]))],
-    ];
+  const grid = $('kgrid');
+  grid.innerHTML = '';
+  const groups = [
+    ['Basic', COLUMNS.filter(c => !VOICED_COLUMNS.includes(c[0]))],
+    ['Voiced ゛ and ゜', COLUMNS.filter(c => VOICED_COLUMNS.includes(c[0]))],
+  ];
 
-    groups.forEach(([title, columns]) => {
-        const heading = document.createElement('div');
-        heading.className = 'sub';
-        heading.textContent = title;
-        grid.append(heading);
+  groups.forEach(([title, columns]) => {
+    const heading = document.createElement('div');
+    heading.className = 'sub';
+    heading.textContent = title;
+    grid.append(heading);
 
-        columns.forEach(([, chars, romajiList]) => {
-            const list = [...chars];
-            const row = document.createElement('div');
-            row.className = 'krow';
+    columns.forEach(([, chars, romajiList]) => {
+      const list = [...chars];
+      const row = document.createElement('div');
+      row.className = 'krow';
 
-            const rowButton = document.createElement('button');
-            rowButton.className = 'rl';
-            rowButton.textContent = list.length > 1 ? list[0] + '行' : list[0];
-            rowButton.title = 'Toggle the whole row';
-            rowButton.onclick = () => setEnabled(list, !list.every(c => ENABLED.has(c)));
-            row.append(rowButton);
+      const rowButton = document.createElement('button');
+      rowButton.className = 'rl';
+      rowButton.textContent = list.length > 1 ? list[0] + '行' : list[0];
+      rowButton.title = 'Toggle the whole row';
+      rowButton.onclick = () => setEnabled(list, !list.every(c => ENABLED.has(c)));
+      row.append(rowButton);
 
-            const cells = document.createElement('div');
-            cells.className = 'kcs';
-            list.forEach((c, i) => {
-                const cell = document.createElement('button');
-                cell.className = 'kc';
-                cell.dataset.c = c;
-                cell.innerHTML = `<b>${c}</b><small>${romajiList[i]}</small>`;
-                cell.onclick = () => setEnabled([c], !ENABLED.has(c));
-                cells.append(cell);
-            });
-            row.append(cells);
-            grid.append(row);
-        });
+      const cells = document.createElement('div');
+      cells.className = 'kcs';
+      list.forEach((c, i) => {
+        const cell = document.createElement('button');
+        cell.className = 'kc';
+        cell.dataset.c = c;
+        cell.innerHTML = `<b>${c}</b><small>${romajiList[i]}</small>`;
+        cell.onclick = () => setEnabled([c], !ENABLED.has(c));
+        cells.append(cell);
+      });
+      row.append(cells);
+      grid.append(row);
     });
-    paintKanaGrid();
+  });
+  paintKanaGrid();
 }
 
 $('kAll').onclick = () => setEnabled(CH, true);
 $('kBasic').onclick = () => {
-    setEnabled(CH.filter(c => !VOICED.has(c)), true);
-    setEnabled(CH.filter(c => VOICED.has(c)), false);
+  setEnabled(CH.filter(c => !VOICED.has(c)), true);
+  setEnabled(CH.filter(c => VOICED.has(c)), false);
 };
 
 /* --- dictionary and help popups --- */
 
 function openDictionary() {
-    const m = modal(`
-        <h2>Dictionary</h2>
-        <input class="dsearch" placeholder="Search kana, romaji or English...">
-        <div class="dcount"></div>
-        <div class="dlist"></div>
-        <button>Close</button>`, 'wide closable');
-    const input = m.querySelector('input');
-    const list = m.querySelector('.dlist');
-    const count = m.querySelector('.dcount');
-    const words = Object.keys(WORDS).sort((a, b) => a.localeCompare(b, 'ja'));
+  const m = modal(`
+    <h2>Dictionary</h2>
+    <input class="dsearch" placeholder="Search kana, romaji or English…">
+    <div class="dcount"></div>
+    <div class="dlist"></div>
+    <button>Close</button>`, 'wide closable');
+  const input = m.querySelector('input');
+  const list = m.querySelector('.dlist');
+  const count = m.querySelector('.dcount');
+  const words = Object.keys(WORDS).sort((a, b) => a.localeCompare(b, 'ja'));
 
-    const render = () => {
-        const q = input.value.trim().toLowerCase();
-        const compact = q.replace(/ /g, '');
-        const shown = words.filter(w =>
-            !q || w.includes(q) || romaji(w).replace(/ /g, '').includes(compact) || WORDS[w].toLowerCase().includes(q));
-        count.textContent = `${shown.length} word${shown.length === 1 ? '' : 's'}` +
-            (ENABLED.size < CH.length ? ' (using your selected hiragana only)' : '');
-        list.innerHTML = shown.map(w =>
-            `<div class="dr"><b>${w}</b><i>${romaji(w)}</i><span>${WORDS[w]}</span></div>`).join('');
-    };
-    input.oninput = render;
-    render();
-    m.querySelector('button').onclick = () => m.remove();
-    input.focus();
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    const compact = q.replace(/ /g, '');
+    const shown = words.filter(w =>
+      !q || w.includes(q) || romaji(w).replace(/ /g, '').includes(compact) || WORDS[w].toLowerCase().includes(q));
+    count.textContent = `${shown.length} word${shown.length === 1 ? '' : 's'}` +
+      (ENABLED.size < CH.length ? ' (using your selected hiragana only)' : '');
+    list.innerHTML = shown.map(w =>
+      `<div class="dr"><b>${w}</b><i>${romaji(w)}</i><span>${WORDS[w]}</span></div>`).join('');
+  };
+  input.oninput = render;
+  render();
+  m.querySelector('button').onclick = () => m.remove();
+  input.focus();
 }
 
 function openHelp() {
-    const m = modal(`<h2>How to play</h2><div class="help">
-        <h3>Goal</h3>
-        <p>You and the bot take turns. When every spot is filled, each side also gets 1 point for every card on the board that it owns. The higher score wins.</p>
-        <h3>Placing cards</h3>
-        <p>Drag a card onto an empty spot, or click a spot and then click a card. You always hold 7 cards and a random new one replaces each card you play. The bot's hand (top) is open.</p>
-        <h3>Ownership and colours</h3>
-        <p>A newly placed card is grey with a gold (you) or red (bot) outline. When a card takes part in a scoring match it turns into the scorer's card: regular colours for you, reddish for the bot, even if it was placed by the other side.</p>
-        <h3>Flipping</h3>
-        <p>Click a card without a spot selected to flip it and see its romaji. It flips back after 3 seconds or when clicked again. Cards on the board can be flipped too. You get 10 flips per match; at 0, click the counter to trade 1 point for 1 extra flip. If a flipped card can complete a word, the spots where it works light up and the word appears over the card.</p>
-        <h3>Scoring</h3>
-        <p>Cards only count as neighbours when a string connects them. Only matches that include the card you just placed score.</p>
-        <ul>
-            <li><b>Matching letters / column</b>: connected cards from the same consonant column (か き く → "k"): 1 point per card.</li>
-            <li><b>Row</b>: connected cards sharing the same vowel (し き い → "i"): ½ point per card, rounded down.</li>
-            <li><b>Words</b>: a connected path that spells a word, in either direction: 2 points per letter, with a popup showing the translation. Words inside longer words count too.</li>
-        </ul>
-        <h3>Special cards</h3>
-        <p>Now and then a shimmering special card shows up in a hand. Click it to read what it does, then Play it: <b>Shuffle</b> mixes the cards on the board, <b>Purge ゛ ゜</b> removes marked hiragana, <b>Purge basic</b> removes plain hiragana, and <b>Purge words</b> removes every card that is part of a word. Playing one uses your turn.</p>
-        <h3>Settings</h3>
-        <p>Set the bot's difficulty and board size, switch special cards on or off, and disable any hiragana you aren't ready to practise. Disabled characters disappear from both hands, the dictionary and the suggestions.</p>
-    </div><button>Close</button>`, 'wide closable');
-    m.querySelector('button').onclick = () => m.remove();
+  const m = modal(`<h2>How to play</h2><div class="help">
+    <h3>Goal</h3>
+    <p>You and the bot take turns. When every spot is filled, each side also gets 1 point for every card on the board that it owns. The higher score wins.</p>
+    <h3>Placing cards</h3>
+    <p>Drag a card onto an empty spot, or click a spot and then click a card. You always hold 7 cards and a random new one replaces each card you play. The bot's hand (top) is open.</p>
+    <h3>Ownership and colours</h3>
+    <p>A newly placed card is grey with a gold (you) or red (bot) outline. When a card takes part in a scoring match it turns into the scorer's card: regular colours for you, reddish for the bot, even if it was placed by the other side.</p>
+    <h3>Flipping</h3>
+    <p>Click a card without a spot selected to flip it and see its romaji. It flips back after 3 seconds or when clicked again. Cards on the board can be flipped too. You get 10 flips per match; at 0, click the counter to trade 1 point for 1 extra flip. If a flipped card can complete a word, the spots where it works light up and the word appears over the card.</p>
+    <h3>Scoring</h3>
+    <p>Cards only count as neighbours when a string connects them. Only matches that include the card you just placed score.</p>
+    <ul>
+      <li><b>Matching letters / column</b>: connected cards from the same consonant column (か き く → "k"): 1 point per card.</li>
+      <li><b>Row</b>: connected cards sharing the same vowel (し き い → "i"): ½ point per card, rounded down.</li>
+      <li><b>Words</b>: a connected path that spells a word, in either direction: 2 points per letter, with a popup showing the translation. Words inside longer words count too.</li>
+    </ul>
+    <h3>Special cards</h3>
+    <p>Now and then a shimmering special card shows up in a hand. Click it to read what it does, then Play it: <b>Shuffle</b> mixes the cards on the board, <b>Purge ゛ ゜</b> removes marked hiragana, <b>Purge basic</b> removes plain hiragana, and <b>Purge words</b> removes every card that is part of a word. Playing one uses your turn.</p>
+    <h3>Settings</h3>
+    <p>Set the bot's difficulty and board size, switch special cards on or off, and disable any hiragana you aren't ready to practise. Disabled characters disappear from both hands, the dictionary and the suggestions.</p>
+  </div><button>Close</button>`, 'wide closable');
+  m.querySelector('button').onclick = () => m.remove();
 }
 
 $('helpBtn').onclick = openHelp;
@@ -3543,32 +3543,32 @@ $('dictBtn').onclick = openDictionary;
 
 // Out of flips: the counter offers a trade of 1 point for 1 extra flip.
 $('flipChip').onclick = () => {
-    if (S.over) return;
-    if (S.flips > 0) {
-        note(`You still have ${S.flips} flip${S.flips === 1 ? '' : 's'} left`);
-        return;
-    }
-    const m = modal(`
-        <h2>Out of flips</h2>
-        <p>Give up 1 point to get 1 extra flip?</p>
-        <div class="btns"><button class="go">Yes, trade 1 point</button><button class="no">No thanks</button></div>`, 'wide closable');
-    m.querySelector('.no').onclick = () => m.remove();
-    m.querySelector('.go').onclick = () => {
-        m.remove();
-        if (S.score.you <= 0) { note("You don't have a point to trade"); return; }
-        S.score.you--;
-        $('sc-you').textContent = S.score.you;
-        $('sc-you').animate([{ transform: 'scale(.7)', color: '#ff8a65' }, { transform: 'scale(1)' }], { duration: 450 });
-        S.flips++;
-        updateFlips();
-        note('Extra flip added (−1 point)');
-    };
+  if (S.over) return;
+  if (S.flips > 0) {
+    note(`You still have ${S.flips} flip${S.flips === 1 ? '' : 's'} left`);
+    return;
+  }
+  const m = modal(`
+    <h2>Out of flips</h2>
+    <p>Give up 1 point to get 1 extra flip?</p>
+    <div class="btns"><button class="go">Yes, trade 1 point</button><button class="no">No thanks</button></div>`, 'wide closable');
+  m.querySelector('.no').onclick = () => m.remove();
+  m.querySelector('.go').onclick = () => {
+    m.remove();
+    if (S.score.you <= 0) { note("You don't have a point to trade"); return; }
+    S.score.you--;
+    $('sc-you').textContent = S.score.you;
+    $('sc-you').animate([{ transform: 'scale(.7)', color: '#ff8a65' }, { transform: 'scale(1)' }], { duration: 450 });
+    S.flips++;
+    updateFlips();
+    note('Extra flip added (−1 point)');
+  };
 };
 
 
 /* ---------------------------------------------------------------------
-    12. Start-up
-    --------------------------------------------------------------------- */
+   12. Start-up
+   --------------------------------------------------------------------- */
 
 loadSettings();
 $('diff').oninput({ target: $('diff') });
