@@ -254,37 +254,7 @@ button:hover {
 .modal.hidden {
   display:none;
 }
-.box {
-  background:var(--paper);
-  color:var(--ink);
-  border-radius:24px;
-  padding:26px 32px;
-  min-width:290px;
-  max-width:90vw;
-  max-height:85vh;
-  overflow:auto;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  animation:pop .35s;
-  box-shadow:0 24px 60px rgba(0,0,0,.5);
-}
-.box button {
-  background:var(--ink);
-  color:var(--paper);
-}
-.box label {
-  display:flex;
-  gap:10px;
-  align-items:center;
-  justify-content:space-between;
-}
-.box input[type=range] {
-  accent-color:var(--gold);
-}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.w{display:flex;flex-direction:column}.w b{font-size:34px}.w i{opacity:.6}.w span{font-weight:600;color:#8a5a00}
 .toast {
   position:fixed;
   left:50%;
@@ -625,69 +595,7 @@ input.sw:checked::after { transform: translateX(18px); }
 }
 
 /* ===== Help & dictionary ===== */
-.box.wide {
-  width:min(620px,92vw);
-}
-.help {
-  text-align:left;
-  font-size:14.5px;
-  line-height:1.5;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.help h3 {
-  margin:8px 0 0;
-  font-size:13px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:#8a5a00;
-}
-.help p,.help ul{margin:0}.help ul{padding-left:20px}
-.dsearch {
-  padding:10px 16px;
-  border-radius:999px;
-  border:1px solid #cfc7b6;
-  font:inherit;
-  background:#fff;
-  color:var(--ink);
-}
-.dcount {
-  font-size:12px;
-  opacity:.6;
-}
-.dlist {
-  overflow:auto;
-  max-height:50vh;
-  text-align:left;
-  display:flex;
-  flex-direction:column;
-}
-.dr {
-  display:grid;
-  grid-template-columns:110px 1fr 1.5fr;
-  gap:10px;
-  padding:8px 6px;
-  border-bottom:1px solid #e3dccb;
-  align-items:baseline;
-}
-.dr b{font-size:22px}.dr i{opacity:.6}
 
-.spprev {
-  display:flex;
-  justify-content:center;
-  padding:6px;
-}
-.box .btns {
-  display:flex;
-  gap:10px;
-  justify-content:center;
-}
-.box button.no {
-  background:transparent;
-  color:var(--ink);
-  border:1px solid #b9b19e;
-}
 .toast .cap {
   font-size:12px;
   letter-spacing:.22em;
@@ -760,38 +668,8 @@ input.sw:checked::after { transform: translateX(18px); }
 #stage svg .edge .main { stroke: #fff; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke .6s ease, stroke-width .4s ease, filter .6s ease; }
 #stage svg .edge .hit { stroke: transparent; stroke-width: 22; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 #stage svg .edge.has-match .hit { pointer-events: stroke; cursor: pointer; }
-.mstripe { height: 8px; border-radius: 99px; }
-.mchips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.mchip { width: 54px; height: 66px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1d1b2e; box-shadow: 0 3px 10px rgba(0,0,0,.25), inset 0 0 0 2px rgba(255,255,255,.55); }
-.mchip b { font-size: 26px; line-height: 1.1; }
-.mchip small { font-size: 11px; opacity: .7; }
-.mword { display: flex; flex-direction: column; }
-.mword b { font-size: 34px; }
-.mword i { opacity: .6; }
-.mword span { font-weight: 600; color: #8a5a00; }
-.mkey { font-size: 14px; opacity: .8; }
-.mkey b { font-size: 22px; color: #8a5a00; }
-.mres { margin: 0; font-weight: 600; }
 
 /* ===== Results and levels ===== */
-.resicon { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto; color: #fff; }
-.resicon svg { width: 34px; height: 34px; }
-.resicon.win { background: linear-gradient(135deg, #f6d58b, #e9b44c); color: var(--ink); box-shadow: 0 0 30px rgba(233,180,76,.6); }
-.resicon.lose { background: linear-gradient(135deg, #f0795b, #e4572e); }
-.resicon.draw { background: linear-gradient(135deg, #7d8aa6, #566280); }
-.box h1 { margin: 0; font-size: 26px; }
-.box p { margin: 0; }
-.resscore { display: flex; gap: 14px; justify-content: center; font-size: 15px; }
-.resscore span { padding: 8px 18px; border-radius: 999px; background: #ebe4d3; }
-.resscore b { font-size: 22px; margin-left: 6px; }
-.lsub { opacity: .65; font-size: 13px; }
-.llist { display: flex; flex-direction: column; max-height: 46vh; overflow: auto; }
-.lrow { display: grid; grid-template-columns: 1fr auto 56px; gap: 12px; padding: 10px 6px; border-bottom: 1px solid #e3dccb; text-align: left; align-items: baseline; }
-.lrow .ln { font-weight: 700; }
-.lrow .ls { font-size: 18px; }
-.lrow .lm { color: #8a5a00; font-weight: 700; text-align: right; }
-.ltotal { display: flex; justify-content: space-between; padding: 10px 6px 0; font-weight: 700; }
-.ltotal b { font-size: 20px; }
 
 /* ===== Level-up celebration ===== */
 .lvlfx { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at center, rgba(24,32,54,.9), rgba(5,8,14,.97)); }
@@ -819,6 +697,175 @@ input.sw:checked::after { transform: translateX(18px); }
   .hintov b { font-size: 12px; }
   .hintov i { display: none; }
 }
+
+/* ===== Popups (help, dictionary, levels, matches, words, results, special cards) ===== */
+.modal { background: rgba(6,9,16,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.box {
+  position: relative;
+  width: min(440px, 92vw);
+  max-height: 86vh;
+  overflow: auto;
+  padding: 28px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  color: #f4f1ea;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(233,180,76,.17), transparent 60%),
+    linear-gradient(180deg, #1b2336, #121827);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 26px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  animation: pop .38s cubic-bezier(.2,1.15,.3,1);
+  scrollbar-width: thin;
+}
+.box::before {
+  content: "";
+  position: absolute;
+  left: 28px; right: 28px; top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: .7;
+}
+.box.wide { width: min(640px, 92vw); }
+.box h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+.box h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.box p { margin: 0; line-height: 1.5; opacity: .82; font-size: 14.5px; }
+.box b { color: #fff; }
+.box button { padding: 12px 24px; font-size: 14px; }
+.box button.no { background: rgba(255,255,255,.08); color: #f4f1ea; border: 1px solid var(--line); }
+.box button.no:hover { background: rgba(255,255,255,.16); }
+.box .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.box .pclose {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 34px; height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border: 1px solid var(--line);
+  z-index: 2;
+}
+.box .pclose:hover { background: rgba(255,255,255,.2); transform: none; }
+.box .pclose svg { width: 16px; height: 16px; }
+
+.phead { display: flex; align-items: center; gap: 14px; text-align: left; padding-right: 40px; }
+.phead h2 { margin: 0; }
+.phead p { margin: 2px 0 0; font-size: 12.5px; opacity: .6; }
+.pico {
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: linear-gradient(135deg, rgba(233,180,76,.3), rgba(233,180,76,.08));
+  border: 1px solid rgba(233,180,76,.4);
+}
+.pico svg { width: 22px; height: 22px; }
+
+/* dictionary */
+.dsearchwrap { position: relative; }
+.dsearchwrap svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); opacity: .5; pointer-events: none; }
+.dsearch {
+  width: 100%;
+  padding: 13px 18px 13px 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  font: inherit;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.dsearch::placeholder { color: rgba(255,255,255,.45); }
+.dsearch:focus { border-color: rgba(233,180,76,.7); box-shadow: 0 0 0 3px rgba(233,180,76,.18); }
+.dlist { overflow: auto; max-height: 50vh; text-align: left; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; scrollbar-width: thin; }
+.dgroup {
+  position: sticky; top: 0; z-index: 1;
+  padding: 8px 4px 4px;
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+  background: linear-gradient(#171f31 65%, transparent);
+}
+.dr {
+  display: grid;
+  grid-template-columns: minmax(92px, auto) 1fr;
+  column-gap: 16px;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.dr:hover { background: rgba(233,180,76,.1); border-color: rgba(233,180,76,.32); transform: translateX(3px); }
+.dr b { grid-row: 1 / 3; font-size: 26px; font-weight: 700; color: #fff; }
+.dr span { grid-column: 2; grid-row: 1; font-weight: 600; color: #f6d58b; }
+.dr i { grid-column: 2; grid-row: 2; font-style: normal; font-size: 12.5px; opacity: .55; letter-spacing: .04em; }
+.dcount { font-variant-numeric: tabular-nums; }
+.empty { padding: 26px 10px; opacity: .55; font-size: 14px; }
+
+/* help */
+.hbody { display: flex; flex-direction: column; gap: 10px; overflow: auto; max-height: 60vh; padding-right: 4px; text-align: left; scrollbar-width: thin; }
+.hsec { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.hsec h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.hsec p, .hsec ul { margin: 0; font-size: 14px; line-height: 1.55; opacity: .86; }
+.hsec ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+/* levels */
+.lsub { opacity: .6; font-size: 13px; }
+.llist { display: flex; flex-direction: column; gap: 8px; max-height: 44vh; overflow: auto; padding-right: 4px; scrollbar-width: thin; }
+.lrow { display: grid; grid-template-columns: 38px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--line); text-align: left; }
+.lbadge { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: var(--ink); background: linear-gradient(135deg, #f6d58b, #e9b44c); }
+.lrow .ln { font-weight: 600; }
+.lrow .ls { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lrow .ls i { opacity: .4; font-style: normal; margin: 0 4px; }
+.lrow .lm { padding: 4px 10px; border-radius: 999px; background: rgba(233,180,76,.16); color: var(--gold); font-weight: 700; font-size: 12px; }
+.ltotal { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 16px; background: rgba(233,180,76,.1); border: 1px solid rgba(233,180,76,.3); font-weight: 600; }
+.ltotal b { font-size: 22px; color: var(--gold); }
+
+/* match details */
+.mstripe { height: 6px; border-radius: 99px; }
+.mchips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mchip { width: 54px; height: 66px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1d1b2e; box-shadow: 0 4px 12px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.55); }
+.mchip b { font-size: 26px; line-height: 1.1; color: #1d1b2e; }
+.mchip small { font-size: 11px; opacity: .7; }
+.mword { display: flex; flex-direction: column; gap: 2px; }
+.mword b { font-size: 38px; }
+.mword i { font-style: normal; opacity: .55; }
+.mword span { font-weight: 600; color: #f6d58b; font-size: 16px; }
+.mkey { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.mkey b { font-size: 22px; color: var(--gold); letter-spacing: 0; margin-left: 4px; }
+.mres { display: inline-block; align-self: center; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--line); font-weight: 600; font-size: 13.5px; }
+
+/* word popup */
+.wlist { display: flex; flex-direction: column; gap: 8px; }
+.wcard { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 12px 16px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--line); text-align: left; }
+.wcard b { font-size: 32px; color: #fff; }
+.wcard .wtext { display: flex; flex-direction: column; }
+.wcard .wen { font-weight: 700; color: #f6d58b; }
+.wcard i { font-style: normal; font-size: 12.5px; opacity: .55; letter-spacing: .04em; }
+.wcard em { font-style: normal; font-weight: 800; padding: 5px 12px; border-radius: 999px; color: var(--ink); background: linear-gradient(135deg, #f6d58b, #e9b44c); }
+
+/* special card popup */
+.spprev { position: relative; display: flex; justify-content: center; padding: 10px 0 4px; }
+.spprev::before { content: ""; position: absolute; width: 190px; height: 190px; top: -26px; border-radius: 50%; background: radial-gradient(circle, rgba(233,180,76,.32), transparent 65%); }
+.spprev .card { position: relative; }
+
+/* results */
+.resicon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto; color: #fff; }
+.resicon svg { width: 34px; height: 34px; }
+.resicon.win { background: linear-gradient(135deg, #f6d58b, #e9b44c); color: var(--ink); box-shadow: 0 0 40px rgba(233,180,76,.6); }
+.resicon.lose { background: linear-gradient(135deg, #f0795b, #e4572e); box-shadow: 0 0 30px rgba(228,87,46,.4); }
+.resicon.draw { background: linear-gradient(135deg, #7d8aa6, #566280); }
+.resscore { display: flex; gap: 12px; justify-content: center; font-size: 14px; }
+.resscore span { padding: 9px 20px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+.resscore b { font-size: 24px; margin-left: 8px; }
 </style>
 </head>
 <body>
@@ -2306,6 +2353,7 @@ let BOARD_W = 1000;  // size of the generated board in board units (set when a b
 let BOARD_H = 600;
 let botEls = [];     // DOM elements of the bot's hand
 let edgeEls = [];    // <g> element of each string
+let boardPoints = []; // position of every spot in board units
 let EDGE_AT = {};    // 'a,b' -> index of the string between spots a and b
 
 const canPlay = () => S.turn === 'you' && !S.busy && !S.over;
@@ -2323,11 +2371,21 @@ function modal(html, cls = '') {
   const closable = cls.includes('closable');
   const m = document.createElement('div');
   m.className = 'modal' + (closable ? ' closable' : '');
-  m.innerHTML = `<div class="box ${cls}">${html}</div>`;
+  const closeButton = closable ? `<button class="pclose" aria-label="Close">${ICONS.x}</button>` : '';
+  m.innerHTML = `<div class="box ${cls}">${closeButton}${html}</div>`;
   document.body.append(m);
-  if (closable) m.onclick = e => { if (e.target === m) m.remove(); };
+  if (closable) {
+    m.onclick = e => { if (e.target === m) m.remove(); };
+    m.querySelector('.pclose').onclick = () => m.remove();
+  }
   return m;
 }
+
+// Popup header: icon badge, title and a small subtitle.
+const popupHead = (icon, title, subtitle = '') =>
+  `<div class="phead"><div class="pico">${ICONS[icon]}</div><div><h2>${title}</h2>${subtitle ? `<p>${subtitle}</p>` : ''}</div></div>`;
+
+const escapeHtml = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // Small message below the top bar.
 function note(text) {
@@ -2351,6 +2409,13 @@ const ICONS = {
   trophy: svg('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'),
   flag: svg('<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'),
   equal: svg('<path d="M5 9h14M5 15h14"/>'),
+  book: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/>'),
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'),
+  help: svg('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'),
+  flip: svg('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'),
+  star: svg('<path d="m12 2 3 7 7 .9-5.2 4.8 1.4 7.3L12 18l-6.2 4 1.4-7.3L2 9.9 9 9z"/>'),
+  layers: svg('<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>'),
+  x: svg('<path d="M18 6 6 18M6 6l12 12"/>'),
 };
 
 
@@ -2625,6 +2690,7 @@ function buildBoard() {
   const { pts, edges, width, height } = genBoard(S.n, pixelW / scale, pixelH / scale);
   BOARD_W = width;
   BOARD_H = height;
+  boardPoints = pts;
   ADJ = pts.map(() => []);
   edges.forEach(([a, b]) => { ADJ[a].push(b); ADJ[b].push(a); });
 
@@ -2666,6 +2732,43 @@ function buildBoard() {
     return spot;
   });
   fitBoard();
+  animateBoardIn();
+}
+
+// A fresh board builds itself: spots pop in from the centre outwards, then the strings draw themselves.
+function animateBoardIn() {
+  const cx = BOARD_W / 2, cy = BOARD_H / 2;
+  const byDistance = boardPoints.map((p, i) => i).sort((a, b) =>
+    Math.hypot(boardPoints[a].x - cx, boardPoints[a].y - cy) - Math.hypot(boardPoints[b].x - cx, boardPoints[b].y - cy));
+
+  byDistance.forEach((spotIndex, rank) => {
+    spots[spotIndex].animate([
+      { opacity: 0, transform: 'scale(.2) rotate(-25deg)' },
+      { opacity: 1, transform: 'scale(1.14) rotate(4deg)', offset: 0.7 },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 650, delay: rank * 50, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+  });
+
+  const stringsStart = 350 + spots.length * 20;
+  edgeEls.forEach((edge, k) => {
+    ['under', 'main'].forEach(name => {
+      const line = edge.querySelector('.' + name);
+      const length = line.getTotalLength() * U;
+      line.animate([
+        { opacity: 0, strokeDasharray: `${length}px`, strokeDashoffset: `${length}px` },
+        { opacity: 1, strokeDasharray: `${length}px`, strokeDashoffset: '0px' },
+      ], { duration: 650, delay: stringsStart + k * 55, easing: 'ease-out', fill: 'backwards' });
+    });
+  });
+}
+
+// Cards of both hands are dealt in from below.
+function dealCards() {
+  const cards = [...$('options').querySelectorAll('.card'), ...$('botbar').querySelectorAll('.card')];
+  cards.forEach((card, i) => card.animate([
+    { opacity: 0, transform: 'translateY(40px) scale(.7) rotate(-6deg)' },
+    { opacity: 1, transform: 'none' },
+  ], { duration: 520, delay: 400 + (i % 7) * 70, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }));
 }
 
 // Scales the board to the available space, keeping the shape it was generated with.
@@ -2873,13 +2976,11 @@ function openMatch(id) {
     : 'Found when the board was re-checked after a special card. No points.';
 
   const popup = modal(`
-    <div class="mstripe" style="background:${m.color};box-shadow:0 0 14px ${m.color}"></div>
+    <div class="mstripe" style="background:${m.color};box-shadow:0 0 18px ${m.color}"></div>
     <h2>${title}</h2>
     <div class="mchips">${chips}</div>
     ${detail}
-    <p class="mres">${result}</p>
-    <button>Close</button>`, 'wide closable');
-  popup.querySelector('button').onclick = () => popup.remove();
+    <p class="mres">${result}</p>`, 'wide closable');
 }
 
 
@@ -3194,9 +3295,13 @@ async function toast(part) {
 // Popup for words; stays until the player clicks "Got it".
 const wordPopup = (words, who) => new Promise(resolve => {
   const title = `${who === 'you' ? 'You' : 'The bot'} formed ${words.length > 1 ? 'words' : 'a word'}!`;
-  const rows = words.map(p => `
-    <div class="w"><b>${p.w}</b><i>${romaji(p.w)}</i><span>${WORDS[p.w]} · +${p.pts}</span></div>`).join('');
-  const m = modal(`<h2>${title}</h2>${rows}<button>Got it</button>`);
+  const cards = words.map(p => `
+    <div class="wcard">
+      <b>${p.w}</b>
+      <div class="wtext"><span class="wen">${WORDS[p.w]}</span><i>${romaji(p.w)}</i></div>
+      <em>+${p.pts}</em>
+    </div>`).join('');
+  const m = modal(`${popupHead('star', title, 'Word match')}<div class="wlist">${cards}</div><button>Got it</button>`);
   m.querySelector('button').onclick = () => { m.remove(); resolve(); };
 });
 
@@ -3601,17 +3706,17 @@ function updateLevel() {
 function openLevels() {
   const rows = S.history.map(h => `
     <div class="lrow">
+      <span class="lbadge">${h.level}</span>
       <span class="ln">Level ${h.level}</span>
-      <span class="ls"><b>${h.you}</b> : ${h.bot}</span>
+      <span class="ls">${h.you}<i>:</i>${h.bot}</span>
       <span class="lm">+${h.you - h.bot}</span>
     </div>`).join('');
   const totalYou = S.history.reduce((sum, h) => sum + h.you, 0);
   const totalBot = S.history.reduce((sum, h) => sum + h.bot, 0);
   const body = S.history.length
-    ? `<div class="llist">${rows}</div><div class="ltotal">Total <span><b>${totalYou}</b> : ${totalBot}</span></div>`
-    : '<p>No levels passed yet. Win a match to advance.</p>';
-  const m = modal(`<h2>Level ${S.level}</h2><p class="lsub">Scores of your passed levels</p>${body}<button>Close</button>`, 'wide closable');
-  m.querySelector('button').onclick = () => m.remove();
+    ? `<div class="llist">${rows}</div><div class="ltotal">Total<span><b>${totalYou}</b> : ${totalBot}</span></div>`
+    : '<div class="empty">No levels passed yet. Win a match to advance.</div>';
+  modal(`${popupHead('trophy', `Level ${S.level}`, 'Scores of your passed levels')}${body}`, 'wide closable');
 }
 
 // Full-screen celebration: shock rings, spinning rays, a slamming number and confetti.
@@ -3674,8 +3779,12 @@ async function levelUpFx(from, to) {
   root.remove();
 }
 
+let firstGame = true;   // the very first board keeps the background that is already showing
+
 function newGame() {
   S.gid++;
+  if (firstGame) firstGame = false;
+  else changeBackground();      // every new board brings a new background
   document.querySelectorAll('.fly,.pts,.toast,.ghost,.note,.lvlfx,.modal:not(#setP)').forEach(e => e.remove());
   applyPool();
   Object.assign(S, {
@@ -3693,6 +3802,7 @@ function newGame() {
   buildBoard();
   renderHand(-1);
   renderBot();
+  dealCards();
   updateStatus();
 }
 
@@ -3887,15 +3997,17 @@ $('kBasic').onclick = () => {
 
 function openDictionary() {
   const m = modal(`
-    <h2>Dictionary</h2>
-    <input class="dsearch" placeholder="Search kana, romaji or English…">
-    <div class="dcount"></div>
-    <div class="dlist"></div>
-    <button>Close</button>`, 'wide closable');
+    ${popupHead('book', 'Dictionary', '<span class="dcount"></span>')}
+    <div class="dsearchwrap">${ICONS.search}<input class="dsearch" placeholder="Search kana, romaji or English…"></div>
+    <div class="dlist"></div>`, 'wide closable');
   const input = m.querySelector('input');
   const list = m.querySelector('.dlist');
   const count = m.querySelector('.dcount');
-  const words = Object.keys(WORDS).sort((a, b) => a.localeCompare(b, 'ja'));
+
+  // words grouped by the consonant column of their first character (あ行, か行, ...)
+  const columnOf = w => COLUMNS.findIndex(c => c[0] === H[w[0]].col);
+  const groupLabel = i => COLUMNS[i][1].length > 1 ? COLUMNS[i][1][0] + '行' : COLUMNS[i][1][0];
+  const words = Object.keys(WORDS).sort((a, b) => columnOf(a) - columnOf(b) || a.localeCompare(b, 'ja'));
 
   const render = () => {
     const q = input.value.trim().toLowerCase();
@@ -3903,43 +4015,49 @@ function openDictionary() {
     const shown = words.filter(w =>
       !q || w.includes(q) || romaji(w).replace(/ /g, '').includes(compact) || WORDS[w].toLowerCase().includes(q));
     count.textContent = `${shown.length} word${shown.length === 1 ? '' : 's'}` +
-      (ENABLED.size < CH.length ? ' (using your selected hiragana only)' : '');
-    list.innerHTML = shown.map(w =>
-      `<div class="dr"><b>${w}</b><i>${romaji(w)}</i><span>${WORDS[w]}</span></div>`).join('');
+      (ENABLED.size < CH.length ? ' · your selected hiragana only' : '');
+
+    let html = '', lastGroup = -1;
+    shown.forEach(w => {
+      const group = columnOf(w);
+      if (group !== lastGroup) { html += `<div class="dgroup">${groupLabel(group)}</div>`; lastGroup = group; }
+      html += `<div class="dr"><b>${w}</b><span>${WORDS[w]}</span><i>${romaji(w)}</i></div>`;
+    });
+    list.innerHTML = html || `<div class="empty">No words match “${escapeHtml(input.value.trim())}”.</div>`;
   };
   input.oninput = render;
   render();
-  m.querySelector('button').onclick = () => m.remove();
   input.focus();
 }
 
 function openHelp() {
-  const m = modal(`<h2>How to play</h2><div class="help">
-    <h3>Goal</h3>
-    <p>You and the bot take turns. When every spot is filled, each side also gets 1 point for every card on the board that it owns. The higher score wins.</p>
-    <h3>Placing cards</h3>
-    <p>Drag a card onto an empty spot, or click a spot and then click a card. You always hold 7 cards and a random new one replaces each card you play. The bot's hand (top) is open.</p>
-    <h3>Ownership and colours</h3>
-    <p>A newly placed card is grey with a gold (you) or red (bot) outline. When a card takes part in a scoring match it turns into the scorer's card: regular colours for you, reddish for the bot, even if it was placed by the other side.</p>
-    <h3>Flipping</h3>
-    <p>Click a card without a spot selected to flip it and see its romaji. It flips back after 3 seconds or when clicked again. Cards on the board can be flipped too. You get 10 flips per match; at 0, click the counter to trade 1 point for 1 extra flip. If a flipped card can complete a word, the spots where it works light up and the word appears over the card.</p>
-    <h3>Scoring</h3>
-    <p>Cards only count as neighbours when a string connects them. Only matches that include the card you just placed score.</p>
-    <ul>
-      <li><b>Matching letters / column</b>: connected cards from the same consonant column (か き く → "k"): 1 point per card.</li>
-      <li><b>Row</b>: connected cards sharing the same vowel (し き い → "i"): ½ point per card, rounded down.</li>
-      <li><b>Words</b>: a connected path that spells a word, in either direction: 2 points per letter, with a popup showing the translation. Words inside longer words count too.</li>
-    </ul>
-    <h3>Match lines</h3>
-    <p>When cards score, the strings that connect the match change colour. Every match has its own colour, newer matches paint over older ones, and clicking a coloured string shows the match that was originally drawn on it. After a special card the board is re-checked and the lines show the connections that exist now, without giving points.</p>
-    <h3>Levels</h3>
-    <p>Win a match to advance a level, and the bot gets a little sharper. Lose and you start again at level 1. A draw means you repeat the level. Click the level counter to see the scores of the levels you passed.</p>
-    <h3>Special cards</h3>
-    <p>Now and then a shimmering special card shows up in a hand. Click it to read what it does, then Play it: <b>Shuffle</b> mixes the cards on the board, <b>Purge ゛ ゜</b> removes marked hiragana, <b>Purge basic</b> removes plain hiragana, and <b>Purge words</b> removes every card that is part of a word. Playing one uses your turn.</p>
-    <h3>Settings</h3>
-    <p>Set the bot's difficulty and board size, switch special cards on or off, and disable any hiragana you aren't ready to practise. Disabled characters disappear from both hands, the dictionary and the suggestions.</p>
-  </div><button>Close</button>`, 'wide closable');
-  m.querySelector('button').onclick = () => m.remove();
+  modal(`
+    ${popupHead('help', 'How to play', 'Everything you need to know')}
+    <div class="hbody">
+      <section class="hsec"><h3>Goal</h3>
+        <p>You and the bot take turns. When every spot is filled, each side also gets 1 point for every card on the board that it owns. The higher score wins.</p></section>
+      <section class="hsec"><h3>Placing cards</h3>
+        <p>Drag a card onto an empty spot, or click a spot and then click a card. You always hold 7 cards and a random new one replaces each card you play. The bot's hand (top) is open.</p></section>
+      <section class="hsec"><h3>Ownership and colours</h3>
+        <p>A newly placed card is grey with a gold (you) or red (bot) outline. When a card takes part in a scoring match it turns into the scorer's card: regular colours for you, reddish for the bot, even if it was placed by the other side.</p></section>
+      <section class="hsec"><h3>Flipping</h3>
+        <p>Click a card without a spot selected to flip it and see its romaji. It flips back after 3 seconds or when clicked again. Cards on the board can be flipped too. You get 10 flips per match; at 0, click the counter to trade 1 point for 1 extra flip. If a flipped card can complete a word, the spots where it works light up and the word appears over the card.</p></section>
+      <section class="hsec"><h3>Scoring</h3>
+        <p>Cards only count as neighbours when a string connects them. Only matches that include the card you just placed score.</p>
+        <ul>
+          <li><b>Matching letters / column</b>: connected cards from the same consonant column (か き く → "k"): 1 point per card.</li>
+          <li><b>Row</b>: connected cards sharing the same vowel (し き い → "i"): ½ point per card, rounded down.</li>
+          <li><b>Words</b>: a connected path that spells a word, in either direction: 2 points per letter, with a popup showing the translation. Words inside longer words count too.</li>
+        </ul></section>
+      <section class="hsec"><h3>Match lines</h3>
+        <p>When cards score, the strings that connect the match change colour. Every match has its own colour, newer matches paint over older ones, and clicking a coloured string shows the match that was originally drawn on it. After a special card the board is re-checked and the lines show the connections that exist now, without giving points.</p></section>
+      <section class="hsec"><h3>Levels</h3>
+        <p>Win a match to advance a level, and the bot gets a little sharper. Lose and you start again at level 1. A draw means you repeat the level. Click the level counter to see the scores of the levels you passed.</p></section>
+      <section class="hsec"><h3>Special cards</h3>
+        <p>Now and then a shimmering special card shows up in a hand. Click it to read what it does, then Play it: <b>Shuffle</b> mixes the cards on the board, <b>Purge ゛ ゜</b> removes marked hiragana, <b>Purge basic</b> removes plain hiragana, and <b>Purge words</b> removes every card that is part of a word. Playing one uses your turn.</p></section>
+      <section class="hsec"><h3>Settings</h3>
+        <p>Set the bot's difficulty and board size, switch special cards on or off, and disable any hiragana you aren't ready to practise. Disabled characters disappear from both hands, the dictionary and the suggestions.</p></section>
+    </div>`, 'wide closable');
 }
 
 $('lvlChip').onclick = openLevels;
@@ -3954,9 +4072,9 @@ $('flipChip').onclick = () => {
     return;
   }
   const m = modal(`
-    <h2>Out of flips</h2>
-    <p>Give up 1 point to get 1 extra flip?</p>
-    <div class="btns"><button class="go">Yes, trade 1 point</button><button class="no">No thanks</button></div>`, 'wide closable');
+    ${popupHead('flip', 'Out of flips', 'Trade a point for another look')}
+    <p>Give up <b>1 point</b> to get <b>1 extra flip</b>?</p>
+    <div class="btns"><button class="go">Yes, trade 1 point</button><button class="no">No thanks</button></div>`, 'closable');
   m.querySelector('.no').onclick = () => m.remove();
   m.querySelector('.go').onclick = () => {
     m.remove();
