@@ -943,7 +943,7 @@ input.sw:checked::after { transform: translateX(18px); }
           </div>
           <small>Applies when the match restarts.</small>
         </div>
-        <label class="frow"><span><b>Background photos</b><small>A new random photo after every scoring match.</small></span><input type="checkbox" class="sw" id="bgT" checked></label>
+        <label class="frow"><span><b>Background photos</b><small>A new random photo whenever a new round starts.</small></span><input type="checkbox" class="sw" id="bgT" checked></label>
       </section>
       <section class="sec">
         <h3>Special cards</h3>
@@ -3367,7 +3367,6 @@ function updateStatus() {
 // Awards points for a placement: cards in a scoring match change to the scorer's side.
 async function resolve(who, result) {
   if (!result.parts.length) return;
-  changeBackground();
 
   const cards = new Set();
   result.parts.forEach(part => part.nodes.forEach(i => {
